@@ -189,9 +189,9 @@ nav.links a:hover,nav.links a[aria-current="page"]{color:var(--fg)}
 /* a fanned hand of app tiles: glossy, lit by their own colour, spreading on hover */
 .hand{position:absolute;right:-12px;top:30px;width:240px;height:170px;perspective:900px;pointer-events:none}
 .hand img{position:absolute;left:88px;bottom:18px;width:64px;height:64px;border-radius:17px;transform-origin:50% 280%;
-  transform:rotateZ(calc((var(--i) - 2)*13deg)) translateY(calc(var(--lift,0px) * -1)) rotateX(calc(var(--tx,0)*1deg)) rotateY(calc(var(--ty,0)*1deg));
+  transform:rotateZ(calc((var(--i) - var(--m,2))*13deg)) translateY(calc(var(--lift,0px) * -1)) rotateX(calc(var(--tx,0)*1deg)) rotateY(calc(var(--ty,0)*1deg));
   box-shadow:0 18px 34px -12px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1),0 10px 40px -10px var(--c);transition:transform .8s var(--ease)}
-.bc.b-apps:hover .hand img{transform:rotateZ(calc((var(--i) - 2)*18deg)) translateY(-10px) rotateX(calc(var(--tx,0)*1deg)) rotateY(calc(var(--ty,0)*1deg))}
+.bc.b-apps:hover .hand img{transform:rotateZ(calc((var(--i) - var(--m,2))*16deg)) translateY(-10px) rotateX(calc(var(--tx,0)*1deg)) rotateY(calc(var(--ty,0)*1deg))}
 .bc.b-apps:hover .hand img:nth-child(3){transform:rotateZ(0) translateY(-26px) scale(1.08)}
 .hand .gl{position:absolute;left:94px;bottom:40px;width:64px;height:64px;border-radius:17px;pointer-events:none}
 .bento.in .hand img{animation:dealIn 1.1s var(--ease) backwards;animation-delay:calc(.5s + var(--i)*.08s)}
@@ -564,9 +564,9 @@ nav.links a:hover,nav.links a[aria-current="page"]{color:var(--fg)}
 .sc-rel .rise{position:absolute;left:190px;top:190px;width:100px;height:100px;transform-style:preserve-3d;transform-origin:50% 100%;transform:translateZ(0) rotateX(-64deg);transition:transform 1.6s var(--ease) .3s}
 .scene.on.sc-rel .rise{transform:translateZ(70px) rotateX(-64deg)}
 .sc-rel .icn{position:absolute;inset:0;border-radius:24px;overflow:hidden;box-shadow:0 24px 50px -16px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12),0 0 60px -6px var(--accent);animation:floatY 4s ease-in-out infinite}
-.sc-rel .icn img{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:icCycle 12.5s linear infinite;animation-delay:calc(var(--i)*2.5s)}
+.sc-rel .icn img{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:icCycle 15s linear infinite;animation-delay:calc(var(--i)*2.5s)}
 .sc-rel .icn::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 45%);pointer-events:none}
-@keyframes icCycle{0%,18%{opacity:1}22%,96%{opacity:0}100%{opacity:1}}
+@keyframes icCycle{0%,14%{opacity:1}18%,97%{opacity:0}100%{opacity:1}}
 @keyframes floatY{50%{transform:translateY(-10px)}}
 .sc-rel .orb4{position:absolute;left:240px;top:240px;transform-style:preserve-3d;animation:spinZ 16s linear infinite}
 @keyframes spinZ{to{transform:rotateZ(360deg)}}
@@ -1161,7 +1161,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   a,button{-webkit-tap-highlight-color:transparent}
   .panel:hover .sh:nth-child(n),.panel:hover .go,.rowx a:hover,.dash>div:hover,.item:hover,.plats div:hover,.campx>div:hover,.linklist a:hover,.qrcard:hover,.store:hover,.nextapp:hover .n{transform:none}
   .panel:hover::before,.bc:hover::after,.rt:hover::after{opacity:0}
-  .bc.b-apps:hover .hand img{transform:rotateZ(calc((var(--i) - 2)*13deg))}
+  .bc.b-apps:hover .hand img{transform:rotateZ(calc((var(--i) - var(--m,2))*13deg))}
   .labx:hover .gm{transform:none}
   .panel .play,.panel .bub{display:none}
   .panel{transition:scale .35s var(--ease)}
@@ -1515,7 +1515,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
  </div>
   <div class="wrap">
     <div class="bento" id="meta">
-      <div class="bc b-apps"><span class="bk" data-i18n="m.1">Yayındaki uygulama</span><b class="bn"><span id="bnApps">05</span></b><span class="bsub" data-i18n="m.1s">App Store ve Google Play’de</span><div class="hand" id="fan" aria-hidden="true"></div></div>
+      <div class="bc b-apps"><span class="bk" data-i18n="m.1">Yayındaki uygulama</span><b class="bn"><span id="bnApps">06</span></b><span class="bsub" data-i18n="m.1s">App Store ve Google Play’de</span><div class="hand" id="fan" aria-hidden="true"></div></div>
       <div class="bc b-plat"><span class="bk">Platform</span><div class="plats" id="platChips"></div></div>
       <div class="bc b-lang"><span class="bk" data-i18n="m.3">Dil desteği</span><span class="word" id="lword">Merhaba</span><div class="lpills" id="lpills"><i class="on">TR</i><i>EN</i><i>DE</i></div></div>
       <div class="bc b-time"><span class="bk" data-i18n="m.4">İzmir · yerel saat</span><b class="bn" id="clock2">--:--</b><div class="day" aria-hidden="true"><div class="dtrack"><i id="dayDot"></i></div><div class="dlab"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div></div>
@@ -1528,7 +1528,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   <div class="wrap">
     <div class="lead">
       <span class="cap" data-i18n="work.k">Seçili işler</span>
-      <h2 class="h2 sw"><span data-i18n="work.h1">Beş ürün, beş farklı problem.</span> <span class="dim" data-i18n="work.h2">Hepsi yayında, hepsi kullanılıyor.</span></h2>
+      <h2 class="h2 sw"><span data-i18n="work.h1">Altı ürün, altı farklı problem.</span> <span class="dim" data-i18n="work.h2">Hepsi yayında, hepsi kullanılıyor.</span></h2>
     </div>
     <div class="stack" id="stack"></div>
   </div>
@@ -1797,10 +1797,20 @@ const IMG={
  'falio_s1.webp':[619,1100],'falio_s2.webp':[619,1100],'falio_s3.webp':[493,1100],
  'camella_en-2.webp':[600,1304],'camella_en-3.webp':[600,1304],'periyodoz_en-2.webp':[508,1100],'periyodoz_en-3.webp':[508,1100],'periyodoz_en-4.webp':[508,1100],
  'zartzurt_en-1.webp':[619,1100],'zartzurt_en-2.webp':[619,1100],'zartzurt_en-3.webp':[619,1100],'tadfit_tr-4.webp':[600,1300],'tadfit_en-4.webp':[600,1300]};
+for(let i=1;i<=8;i++)IMG[`memurol_tr-${i}.webp`]=[508,1100];
 for(let i=1;i<=7;i++){IMG[`tadfit_oz-tr-${i}.webp`]=[720,900];IMG[`tadfit_oz-en-${i}.webp`]=[720,900]}
 const img=(f,alt,extra='')=>`<img src="${A+f}" alt="${alt}" width="${IMG[f][0]}" height="${IMG[f][1]}" ${extra}>`;
 
 const APPS=[
+ {id:'memurol',ac:'#5B8CFF',n:'MemurOl',bg:'#0B3A8F',fg:'#F3E3B5',icon:'icon-memurol.webp',isNew:true,
+  shots:['memurol_tr-1.webp','memurol_tr-2.webp','memurol_tr-3.webp'],more:['memurol_tr-4.webp','memurol_tr-5.webp','memurol_tr-6.webp','memurol_tr-7.webp','memurol_tr-8.webp'],
+  ios:'https://apps.apple.com/tr/app/memurol-kpss-i-lan-atama/id6838327121',play:null,site:'https://memurol.github.io/',pid:'com.memurol.app',
+  links:[['privacy','https://memurol.github.io/gizlilik/'],['terms','https://memurol.github.io/kosullar/'],['support','https://memurol.github.io/destek/'],['delete','https://memurol.github.io/hesap-silme/']],
+  tag:{tr:'Çalış, başvur, memur ol.',en:'Study, apply, get the job.'},
+  d:{tr:'KPSS memur ilanlarını resmî kaynaklardan derleyip öğrenimin, bölümün, puanın ve yaşınla tek tek karşılaştıran ilan ve atama asistanı. Reklamsız; hiçbir kamu kurumuyla bağlantısı yoktur.',en:'A listings and placement assistant that gathers KPSS public-sector job listings from official sources and checks each one against your education, field, score and age. Ad-free and independent of any public body.'},
+  cat:{tr:'İş · Kariyer',en:'Business · Career'},plat:{tr:'iOS · Android yakında',en:'iOS · Android soon'},langs:'TR',tech:'Expo · React Native · Supabase',
+  f:{tr:[['Uygunluk kontrolü','Her şartı ilandaki asıl cümlesiyle gösterir: uygunsun, kontrol et ya da uymuyor.'],['Başvuru rehberi','Adım adım başvuru, belge kontrol listesi ve son gün hatırlatması.'],['Türkiye ilan haritası','İl il açık kamu ilanları, tek dokunuşla.'],['Tercih analizi','Geçmiş taban puanlarla şansını gör, sıra gelmeyecek tercihleri yakala.']],
+     en:[['Eligibility check','Every requirement shown with the listing’s own sentence: eligible, check, or not a match.'],['Application guide','Step-by-step application, a document checklist and deadline reminders.'],['Listings map of Turkey','Open public-sector listings province by province, one tap away.'],['Preference analysis','See your chances from past cut-off scores and catch picks you will never reach.']]}},
  {id:'camella',ac:'#F0B98A',n:'Camella',bg:'#EFE3D2',fg:'#2A1A12',icon:'icon-camella.webp',isNew:true,
   shots:['camella_tr-1.webp','camella_tr-3.webp','camella_tr-2.webp'],shotsEn:['camella_en-1.webp','camella_en-3.webp','camella_en-2.webp'],
   ios:'https://apps.apple.com/tr/app/id6835137694',play:'https://play.google.com/store/apps/details?id=com.camella.app',site:'https://camella.pages.dev/',pid:'com.camella.app',
@@ -1852,7 +1862,7 @@ const EXP=[
  {r:{tr:'Software Engineer, Mobil ve Full-Stack',en:'Software Engineer, Mobile & Full-Stack'},o:'Algoraft Yazılım Çözümleri · İzmir',d:{tr:'Mar 2026 – Bugün',en:'Mar 2026 – Present'},
   p:{tr:'Çok katmanlı mimariyle mobil ve full-stack ürünler. Şubat 2026’da stajyer olarak başladım; React Native ve PostgreSQL ile çalışan yazılım mühendisliği rolünden bugünkü pozisyonuma geçtim.',en:'Mobile and full-stack products on a multi-tier architecture. I joined as an intern in February 2026 and moved through a software engineer role with React Native and PostgreSQL into my current position.'}},
  {r:{tr:'Kurucu ve geliştirici',en:'Founder and developer'},o:'VB Tech Labs',d:{tr:'Paralel · Bugün',en:'Alongside · Present'},
-  p:{tr:'Kendi mobil yazılım stüdyom. Beş uygulamanın tasarımı, mimarisi, geliştirmesi, gizlilik altyapısı ve mağaza yayını.',en:'My own mobile software studio. Design, architecture, development, privacy infrastructure and store release for five apps.'}},
+  p:{tr:'Kendi mobil yazılım stüdyom. Altı uygulamanın tasarımı, mimarisi, geliştirmesi, gizlilik altyapısı ve mağaza yayını.',en:'My own mobile software studio. Design, architecture, development, privacy infrastructure and store release for six apps.'}},
  {r:{tr:'Bilgisayar Mühendisliği Stajyeri',en:'Computer Engineering Intern'},o:{tr:'T.C. Ulaştırma ve Altyapı Bakanlığı · İzmir',en:'Ministry of Transport and Infrastructure · İzmir'},d:{tr:'Haz – Ağu 2025',en:'Jun – Aug 2025'},
   p:{tr:'React.js ve nesne yönelimli programlama ile kurum içi yazılım çalışmaları.',en:'Internal software work with React.js and object-oriented programming.'}},
  {r:{tr:'Müşteri Hizmetleri Temsilcisi',en:'Customer Service Representative'},o:'Vodafone',d:{tr:'Nis – Ara 2023',en:'Apr – Dec 2023'},
@@ -1870,7 +1880,7 @@ const T={tr:{},en:{
  'proc.h2':'Five steps, one flow.','ly.1':'Interface','ly.2':'Services','ly.3':'Data',
  'wall.k':'User experience','dh.k':'Product dashboard','dh.h1':'Shipping is not the end.','dh.h2':'Every release is watched, measured and improved.','wall.h1':'In their users’ words.','wall.h2':'From App Store and Google Play reviews.','wall.note':'Representative reviews and figures · replaced with store data at launch','lab.k':'Lab','lab.h1':'Experiments after hours.','lab.h2':'Not a product, a playground.','lab.tag':'Web game · Real-time','lab.p':'A multiplayer party-game platform you join with a link, no install. Rooms, invite links, bots that fill empty seats and live chat. Everyone plays at the same moment.','lab.m1':'Spy Among Us','lab.m1d':'Everyone knows the place but one.','lab.m2':'Quiz Clash','lab.m2d':'Speed bonus, combos and jokers.','lab.m3':'Code Breaker','lab.m3d':'Letters reveal, first to solve wins.','lab.m4':'Closest Guess','lab.m4d':'No exact answer, closest wins.','lab.cta':'Play','lab.note':'Runs on a free server, the first load can take a few seconds.','lab.on':'online','lab.qk':'Quiz Clash · 3/10','lab.q':'Which planet has the most known moons?','lab.o3':'Uranus','lab.o4':'Neptune','lab.combo':'Combo','lab.demo':'illustrative screen',
  'hero.cta1':'Explore the products','hero.cta2':'About me','d3.g':'Grid','d3.c':'Content','d3.k':'Components','d3.a':'Interaction','d3.l':'live','ar.req':'Request','ar.res':'Response','m.1s':'On the App Store and Google Play','wall.hint':'Drag, or tap a screen','hs.0':'01 · Design','hs.1':'02 · Product','hs.2':'03 · Engineering','hs.k':'Scroll',
- 'work.k':'Selected work','work.h1':'Five products, five different problems.','work.h2':'All live, all in use.',
+ 'work.k':'Selected work','work.h1':'Six products, six different problems.','work.h2':'All live, all in use.',
  'eng.k':'Engineering','eng.h1':'A beautiful screen is only as good as the system behind it.','eng.h2':'I build both together.',
  'ar.c1':'01 · Client','ar.c2':'02 · Edge and API','ar.c3':'03 · Business logic','ar.c4':'04 · Data and intelligence','ar.n3':'Layered services','ar.n4':'KVKK · GDPR compliant','ar.n5':'AI',
  'pr.1u':'platforms','pr.1':'One codebase and one design language for iOS and Android.','pr.2u':'excess data','pr.2':'I collect only what is needed. Account and data deletion ship with every product.','pr.3u':'languages','pr.3':'Localised product and store content in Turkish, English and German.','pr.4':'A testable, layered architecture that holds together as it grows.',
@@ -1887,9 +1897,9 @@ $$('[data-i18n]').forEach(el=>{T.tr[el.dataset.i18n]=T.tr[el.dataset.i18n]||el.t
 $$('[data-i18n-html]').forEach(el=>{T.tr[el.dataset.i18nHtml]=el.innerHTML.trim()});
 T.tr['ct.copied']='Kopyalandı';
 const UI={tr:{see:'İncele',back:'Tüm ürünler',cat:'Kategori',plat:'Platform',langs:'Diller',tech:'Teknoloji',pkg:'Paket',links:'Bağlantılar',next:'Sıradaki',site:'Tanıtım sayfası',soon:'App Store · yakında',app:'App Store’dan indir',gp:'Google Play’den al',
-  privacy:'Gizlilik politikası',terms:'Kullanım koşulları',support:'Destek',delete:'Hesap ve veri silme',instagram:'Instagram',newb:'Yeni',try:'Dene',pet:'Evcil hayvan · Rönesans',camp:'Kampanya',campH:'Mağaza ve sosyal medya için hazırlanan tanıtım serisi.',before:'Önce',after:'Sonra',looksH:'Bir selfie, üç dönem.',looksP:'Kaydırıcıyı sürükleyerek orijinal fotoğrafı seçtiğiniz stille karşılaştırın.',ai:'Örnek görseller yapay zekâ ile üretilmiştir.',watch:'Tanıtım videosu',watchP:'Uygulamayı kısa bir videoda görün.',feat:'Öne çıkanlar',shK:'İndir ve paylaş',shH:'Telefonla okut, doğrudan mağazaya git.',shP:'Kamerayı QR koda tutun ya da bağlantıyı bir arkadaşınıza gönderin. Telefonunuzdan açtıysanız buton sizi doğru mağazaya götürür.',dl:'Uygulamayı indir',shBtn:'Paylaş',smart:'Akıllı',smartS:'iPhone ve Android',smartN:'Tek QR: iPhone App Store’a, Android Google Play’e gider.',smartPending:'Alan adı bağlanınca bu QR akıllı yönlendirme bağlantısını kullanacak. Şimdilik ürün sayfasını açıyor.',iosSoon:'iOS sürümü yakında',mail:'E-posta',copyL:'Bağlantıyı kopyala',copied:'Kopyalandı',scan:'Telefon kamerasıyla okutun.'},
+  privacy:'Gizlilik politikası',terms:'Kullanım koşulları',support:'Destek',delete:'Hesap ve veri silme',instagram:'Instagram',newb:'Yeni',try:'Dene',pet:'Evcil hayvan · Rönesans',camp:'Kampanya',campH:'Mağaza ve sosyal medya için hazırlanan tanıtım serisi.',before:'Önce',after:'Sonra',looksH:'Bir selfie, üç dönem.',looksP:'Kaydırıcıyı sürükleyerek orijinal fotoğrafı seçtiğiniz stille karşılaştırın.',ai:'Örnek görseller yapay zekâ ile üretilmiştir.',watch:'Tanıtım videosu',watchP:'Uygulamayı kısa bir videoda görün.',feat:'Öne çıkanlar',shK:'İndir ve paylaş',shH:'Telefonla okut, doğrudan mağazaya git.',shP:'Kamerayı QR koda tutun ya da bağlantıyı bir arkadaşınıza gönderin. Telefonunuzdan açtıysanız buton sizi doğru mağazaya götürür.',dl:'Uygulamayı indir',shBtn:'Paylaş',smart:'Akıllı',smartS:'iPhone ve Android',smartN:'Tek QR: iPhone App Store’a, Android Google Play’e gider.',smartPending:'Alan adı bağlanınca bu QR akıllı yönlendirme bağlantısını kullanacak. Şimdilik ürün sayfasını açıyor.',iosSoon:'iOS sürümü yakında',andSoon:'Android sürümü yakında',gpSoon:'Google Play · yakında',mail:'E-posta',copyL:'Bağlantıyı kopyala',copied:'Kopyalandı',scan:'Telefon kamerasıyla okutun.'},
  en:{see:'Explore',back:'All products',cat:'Category',plat:'Platform',langs:'Languages',tech:'Technology',pkg:'Package',links:'Links',next:'Next',site:'Product page',soon:'App Store · soon',app:'Download on the App Store',gp:'Get it on Google Play',
-  privacy:'Privacy policy',terms:'Terms of use',support:'Support',delete:'Account and data deletion',instagram:'Instagram',newb:'New',try:'Try it',pet:'Pet · Renaissance',camp:'Campaign',campH:'A promo series made for the stores and social media.',before:'Before',after:'After',looksH:'One selfie, three eras.',looksP:'Drag the slider to compare the original photo with the look you pick.',ai:'Sample images are AI-generated.',watch:'Promo video',watchP:'See the app in a short video.',feat:'Highlights',shK:'Download and share',shH:'Scan with your phone, land in the store.',shP:'Point your camera at the QR code or send the link to a friend. On a phone, the button takes you to the right store.',dl:'Get the app',shBtn:'Share',smart:'Smart',smartS:'iPhone and Android',smartN:'One QR: iPhone goes to the App Store, Android to Google Play.',smartPending:'Once the domain is connected this QR will use the smart redirect link. For now it opens the product page.',iosSoon:'iOS version coming soon',mail:'Email',copyL:'Copy link',copied:'Copied',scan:'Scan with your phone camera.'}};
+  privacy:'Privacy policy',terms:'Terms of use',support:'Support',delete:'Account and data deletion',instagram:'Instagram',newb:'New',try:'Try it',pet:'Pet · Renaissance',camp:'Campaign',campH:'A promo series made for the stores and social media.',before:'Before',after:'After',looksH:'One selfie, three eras.',looksP:'Drag the slider to compare the original photo with the look you pick.',ai:'Sample images are AI-generated.',watch:'Promo video',watchP:'See the app in a short video.',feat:'Highlights',shK:'Download and share',shH:'Scan with your phone, land in the store.',shP:'Point your camera at the QR code or send the link to a friend. On a phone, the button takes you to the right store.',dl:'Get the app',shBtn:'Share',smart:'Smart',smartS:'iPhone and Android',smartN:'One QR: iPhone goes to the App Store, Android to Google Play.',smartPending:'Once the domain is connected this QR will use the smart redirect link. For now it opens the product page.',iosSoon:'iOS version coming soon',andSoon:'Android version coming soon',gpSoon:'Google Play · soon',mail:'Email',copyL:'Copy link',copied:'Copied',scan:'Scan with your phone camera.'}};
 /* Smart download link. Set SITE_URL to the final domain (e.g. https://example.com/) once it exists.
    Until then the page's own address is used when it is publicly reachable. */
 const SITE_URL='';
@@ -1921,7 +1931,7 @@ function renderOrbit(){
   h+=`<g class="rot rev" style="--t:150s">${['Flutter','REST API','PostgreSQL','Gemini AI'].map((l,k)=>node(R[1],P/4+k*P/2,l)).join('')}</g>`;
   h+=`<g class="rot" style="--t:90s">${[0,1,2,3,4,5].map(k=>{const [x,y]=pt(R[2],k*P/3);return `<circle cx="${x}" cy="${y}" r="2.5" fill="var(--fg-2)"/>`}).join('')}</g>`;
   h+=`<circle class="ripple" cx="${c}" cy="${c}" r="40"/><circle class="ripple" cx="${c}" cy="${c}" r="40" style="animation-delay:-1.8s"/><circle class="core" cx="${c}" cy="${c}" r="40"/><text class="core-t" x="${c}" y="${c}" text-anchor="middle" dominant-baseline="central">VB</text>`;
-  h+=`<g class="rot" style="--t:140s">${APPS.map((a,k)=>{const [x,y]=pt(R[0],-P/2+k*2*P/5);return `<a href="#${a.id}" aria-label="${a.n}"><g transform="translate(${x} ${y})"><g class="up"><circle class="node-bg" r="33"/><image class="ic" href="${A+a.icon}" x="-25" y="-25" width="50" height="50" clip-path="url(#icClip)"/></g></g></a>`}).join('')}</g>`;
+  h+=`<g class="rot" style="--t:140s">${APPS.map((a,k)=>{const [x,y]=pt(R[0],-P/2+k*2*P/APPS.length);return `<a href="#${a.id}" aria-label="${a.n}"><g transform="translate(${x} ${y})"><g class="up"><circle class="node-bg" r="33"/><image class="ic" href="${A+a.icon}" x="-25" y="-25" width="50" height="50" clip-path="url(#icClip)"/></g></g></a>`}).join('')}</g>`;
   const o=$('#orbit'); if(o) o.innerHTML=h;
 }
 function renderScenes(){
@@ -2123,7 +2133,7 @@ function renderStack(){
         <div>
           <div class="row"><img class="ic" src="${A+a.icon}" alt="" width="56" height="56" data-icon="${a.id}"><span class="k">${L(a.cat)}</span>${a.isNew?`<span class="nw">${u.newb}</span>`:''}</div>
           <h3>${a.n}</h3><p class="tg">${a.tag[lang]}</p>
-          <div class="cta"><span class="go">${u.see} ${a.n} <span aria-hidden="true">→</span></span><span class="badges">${a.ios?APPLE:''}${PLAY}</span></div>
+          <div class="cta"><span class="go">${u.see} ${a.n} <span aria-hidden="true">→</span></span><span class="badges">${a.ios?APPLE:''}${a.play?PLAY:''}</span></div>
         </div>
         <ul class="fl">${a.f[lang].slice(0,3).map((x,k)=>`<li style="--k:${k}"><span>0${k+1}</span><b>${x[0]}</b><em>${x[1]}</em></li>`).join('')}</ul>
         <div class="ft"><span class="pl">${L(a.plat)} · ${a.langs}</span></div>
@@ -2153,7 +2163,8 @@ function bindPanels(){
   });
 }
 function renderBento(){
-  $('#fan').innerHTML=APPS.map((a,i)=>`<img src="${A+a.icon}" alt="" width="64" height="64" style="--i:${i};--c:${a.ac};z-index:${i===2?5:5-Math.abs(i-2)}">`).join('');
+  $('#fan').innerHTML=APPS.map((a,i)=>`<img src="${A+a.icon}" alt="" width="64" height="64" style="--i:${i};--c:${a.ac};z-index:${6-Math.round(Math.abs(i-(APPS.length-1)/2))}">`).join('');
+  $('#fan').style.setProperty('--m',(APPS.length-1)/2);
   const tr=lang==='tr';
   $('#platChips').innerHTML=`<div>${APPLE}<span><b>iOS</b><small>App Store</small></span></div><div>${PLAY}<span><b>Android</b><small>Google Play</small></span></div>`;
   const m=$('#meta'),hand=$('#fan');
@@ -2208,7 +2219,7 @@ function renderDetail(id){
       <div class="d-top">
         <div><img class="d-icon" src="${A+a.icon}" alt="" width="88" height="88"><h1 style="view-transition-name:app-title">${a.n}</h1><p class="tag">${a.tag[lang]}</p></div>
         <div class="d-side">
-          <div class="stores">${a.ios?`<a class="store" href="${a.ios}" target="_blank" rel="noopener">${APPLE}${u.app}</a>`:`<span class="store off">${APPLE}${u.soon}</span>`}<a class="store" href="${a.play}" target="_blank" rel="noopener">${PLAY}${u.gp}</a></div>
+          <div class="stores">${a.ios?`<a class="store" href="${a.ios}" target="_blank" rel="noopener">${APPLE}${u.app}</a>`:`<span class="store off">${APPLE}${u.soon}</span>`}${a.play?`<a class="store" href="${a.play}" target="_blank" rel="noopener">${PLAY}${u.gp}</a>`:`<span class="store off">${PLAY}${u.gpSoon}</span>`}</div>
           <dl><dt>${u.cat}</dt><dd>${L(a.cat)}</dd><dt>${u.plat}</dt><dd>${L(a.plat)}</dd><dt>${u.langs}</dt><dd>${a.langs}</dd><dt>${u.tech}</dt><dd>${a.tech}</dd><dt>${u.pkg}</dt><dd style="font-family:var(--f-mono);font-size:12.5px">${a.pid}</dd></dl>
         </div>
       </div>
@@ -2230,7 +2241,7 @@ function renderDetail(id){
         <h2 class="h2" style="margin-top:16px">${u.shH}</h2>
         <p style="color:var(--fg-2);margin-top:16px;max-width:38ch">${u.shP}</p>
         <div class="sh-ctas">
-          <a class="btn solid" id="smartDl" href="${a.play}" target="_blank" rel="noopener">${u.dl} <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn solid" id="smartDl" href="${a.play||a.ios}" target="_blank" rel="noopener">${u.dl} <span class="arr" aria-hidden="true">→</span></a>
           <button class="btn" type="button" id="nativeShare">${u.shBtn}</button>
         </div>
         <div class="sh-links">
@@ -2243,7 +2254,7 @@ function renderDetail(id){
         </div>
       </div>
       <div class="qrcard">
-        <div class="qseg" role="group"><button type="button" data-q="smart" aria-pressed="true">${u.smart}</button>${a.ios?`<button type="button" data-q="ios" aria-pressed="false">App Store</button>`:''}<button type="button" data-q="play" aria-pressed="false">Google Play</button></div>
+        <div class="qseg" role="group"><button type="button" data-q="smart" aria-pressed="true">${u.smart}</button>${a.ios?`<button type="button" data-q="ios" aria-pressed="false">App Store</button>`:''}${a.play?`<button type="button" data-q="play" aria-pressed="false">Google Play</button>`:''}</div>
         <div class="qr" id="qrBox"></div>
         <div class="qmeta"><img src="${A+a.icon}" alt="" width="28" height="28"><span><b>${a.n}</b><small id="qUrl"></small></span></div>
         <p class="qnote" id="qNote">${u.scan}</p>
@@ -2273,6 +2284,7 @@ function bindShare(a){
   const dl=$('#smartDl'), dest=storeFor(a);
   if(dest) dl.href=dest; else { dl.href='#'; dl.removeAttribute('target'); dl.addEventListener('click',e=>{e.preventDefault();box.querySelector('.qrcard').animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:500,easing:'cubic-bezier(.22,1,.36,1)'})}) }
   if(isIOS&&!a.ios) dl.innerHTML=`${u.iosSoon}`;
+  if(IS_AND&&!a.play) dl.innerHTML=`${u.andSoon}`;
   const smart=smartUrl(a), link=smart||a.site, text=`${a.n} · ${a.tag[lang]}`;
   const enc=encodeURIComponent;
   const nets={wa:`https://wa.me/?text=${enc(text+' '+link)}`,x:`https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(link)}`,tg:`https://t.me/share/url?url=${enc(link)}&text=${enc(text)}`,li:`https://www.linkedin.com/sharing/share-offsite/?url=${enc(link)}`,mail:`mailto:?subject=${enc(a.n)}&body=${enc(text+'\n'+link)}`};
@@ -2332,7 +2344,7 @@ const DH={tr:{title:'Genel bakış',demo:'Temsili veri',nav:['Genel bakış','Uy
  en:{title:'Overview',demo:'Illustrative data',nav:['Overview','Apps','Releases','Reviews','Settings'],k:['Active users','Daily sessions','Crash-free sessions','Average rating'],chart:'Active users · 90 days',plat:'Platform split',apps:'By app',rel:'Weekly releases and updates',feed:'Recent events',
   ev:[['Camella · new build live on the App Store','2 min'],['TadFit · new 5-star review','14 min'],['PeriyoDoz · reminder service updated','1 h'],['Zart Zurt · 12 new sounds added','3 h'],['Falio · Android build approved','5 h']]}};
 const DHK=[[12480,'+18%',v=>Math.round(v).toLocaleString(lang==='tr'?'tr-TR':'en-US')],[41.2,'+9%',v=>v.toFixed(1)+'K'],[99.6,'+0.3',v=>(lang==='tr'?'%':'')+v.toFixed(1).replace('.',lang==='tr'?',':'.')+(lang==='tr'?'':'%')],[4.7,'+0.2',v=>v.toFixed(1).replace('.',lang==='tr'?',':'.')]];
-const DHA=[38,24,17,13,8];
+const DHA=[6,36,22,16,12,8];
 let dhEls=null;
 function series(seed,n,base,grow,noise){let s=seed;const r=()=>(s=(s*16807)%2147483647)/2147483647;const o=[];for(let i=0;i<n;i++){o.push(base+grow*i/n+(r()-.5)*noise+Math.sin(i/3.2)*noise*.35)}return o}
 function pathOf(arr,w,h,pad){const mx=Math.max(...arr),mn=Math.min(...arr);return arr.map((v,i)=>`${i?'L':'M'}${(pad+i*(w-2*pad)/(arr.length-1)).toFixed(1)} ${(h-pad-(v-mn)/(mx-mn||1)*(h-2*pad)).toFixed(1)}`).join(' ')}
@@ -2361,7 +2373,7 @@ function renderHomeDash(){
      <div class="dside2">
        <div class="dcard"><div class="t">${d.plat}</div><div class="donut"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--line-2)" stroke-width="5"/><circle id="dnA" cx="21" cy="21" r="15.9" fill="none" stroke="var(--accent)" stroke-width="5" pathLength="100" stroke-dasharray="0 100"/></svg>
          <ul><li><i style="background:var(--accent)"></i>Android <b data-pct="54" style="margin-left:6px">0%</b></li><li><i style="background:var(--line-2)"></i>iOS <b data-pct="46" style="margin-left:6px">0%</b></li></ul></div></div>
-       <div class="dcard"><div class="t">${d.apps}</div><ul class="alist">${APPS.map((a,i)=>`<li><img src="${A+a.icon}" alt=""><span>${a.n}</span><b>${DHA[i]}%</b><div class="tr"><i style="background:${a.ac}" data-w="${DHA[i]/DHA[0]}"></i></div></li>`).join('')}</ul></div>
+       <div class="dcard"><div class="t">${d.apps}</div><ul class="alist">${APPS.map((a,i)=>`<li><img src="${A+a.icon}" alt=""><span>${a.n}</span><b>${DHA[i]}%</b><div class="tr"><i style="background:${a.ac}" data-w="${DHA[i]/Math.max(...DHA)}"></i></div></li>`).join('')}</ul></div>
      </div>
      <div class="dcard dbars"><div class="t">${d.rel}</div><svg viewBox="0 0 320 96" preserveAspectRatio="none">${bars.map((v,i)=>{const h=v/bmax*84;return `<rect class="dbar" x="${i*20+3}" y="${92-h}" width="13" height="${h}" rx="3" fill="${i===bars.length-1?'var(--accent)':'var(--line-2)'}" style="transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)"/>`}).join('')}</svg></div>
      <div class="dcard dfeed"><div class="t">${d.feed}<span style="color:#3DD68C">● live</span></div><ul>${d.ev.map(e=>`<li><i></i>${e[0]}<small>${e[1]}</small></li>`).join('')}</ul></div>
@@ -2449,7 +2461,7 @@ function renderDash(){
   let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   let heat='';for(let k=0;k<53*7;k++){const w=Math.floor(k/7),r=rnd(),bias=w/53;const l=r<.28?0:r<.5+bias*.1?1:r<.72?2:r<.9?3:4;heat+=`<i data-l="${l}" style="--k:${k}"></i>`}
   $('#dash').innerHTML=`
-   <div><div class="k">${d.apps}</div><div class="v" data-count="5">0</div><div class="s">${d.appsS}</div><div class="icons">${APPS.map((a,k)=>`<img src="${A+a.icon}" alt="" width="26" height="26" style="--k:${k}">`).join('')}</div></div>
+   <div><div class="k">${d.apps}</div><div class="v" data-count="${APPS.length}">0</div><div class="s">${d.appsS}</div><div class="icons">${APPS.map((a,k)=>`<img src="${A+a.icon}" alt="" width="26" height="26" style="--k:${k}">`).join('')}</div></div>
    <div><div class="k">${d.yrs}</div><div class="v"><span data-count="6">0</span><small>${d.yrsU}</small></div><div class="s">${d.yrsS}</div><div class="segs">${[0,1,2,3,4,5].map(k=>`<i class="on" style="--k:${k}"></i>`).join('')}<i></i></div></div>
    <div><div class="k">${d.plat}</div><div class="v" data-count="2">0</div><div class="s">iOS · Android · ${d.platS}</div><div class="segs"><i class="on" style="--k:0"></i><i class="on" style="--k:1"></i></div></div>
    <div><div class="k">${d.lng}</div><div class="v" data-count="3">0</div><div class="s">${d.lngS}</div><div class="segs"><i class="on" style="--k:0"></i><i class="on" style="--k:1"></i><i class="on" style="--k:2"></i></div></div>
@@ -2488,8 +2500,8 @@ const TERM=()=>[
   `  <span class="k">"company"</span>: <span class="s">"Algoraft · Mobile &amp; Full-Stack"</span>,`,
   `  <span class="k">"studio"</span>: <span class="s">"VB Tech Labs"</span>,`,
   `  <span class="k">"location"</span>: <span class="s">"İzmir, TR"</span>,`,
-  `  <span class="k">"shipped"</span>: [<span class="s">"Falio"</span>, <span class="s">"Zart Zurt"</span>, <span class="s">"PeriyoDoz"</span>, <span class="s">"TadFit"</span>, <span class="s">"Camella"</span>]`,
-  '}','<span class="p">~</span> <span class="k">ls</span> apps/','falio/  zart-zurt/  periyodoz/  tadfit/  camella/'];
+  `  <span class="k">"shipped"</span>: [<span class="s">"Falio"</span>, <span class="s">"Zart Zurt"</span>, <span class="s">"PeriyoDoz"</span>, <span class="s">"TadFit"</span>, <span class="s">"Camella"</span>, <span class="s">"MemurOl"</span>]`,
+  '}','<span class="p">~</span> <span class="k">ls</span> apps/','falio/  zart-zurt/  periyodoz/  tadfit/  camella/  memurol/'];
 let termTimer=null;
 function renderTerm(anim){
   const lines=TERM(),pre=$('#termPre'); clearInterval(termTimer);
