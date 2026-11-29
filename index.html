@@ -564,9 +564,9 @@ nav.links a:hover,nav.links a[aria-current="page"]{color:var(--fg)}
 .sc-rel .rise{position:absolute;left:190px;top:190px;width:100px;height:100px;transform-style:preserve-3d;transform-origin:50% 100%;transform:translateZ(0) rotateX(-64deg);transition:transform 1.6s var(--ease) .3s}
 .scene.on.sc-rel .rise{transform:translateZ(70px) rotateX(-64deg)}
 .sc-rel .icn{position:absolute;inset:0;border-radius:24px;overflow:hidden;box-shadow:0 24px 50px -16px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12),0 0 60px -6px var(--accent);animation:floatY 4s ease-in-out infinite}
-.sc-rel .icn img{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:icCycle 15s linear infinite;animation-delay:calc(var(--i)*2.5s)}
+.sc-rel .icn img{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:icCycle 17.5s linear infinite;animation-delay:calc(var(--i)*2.5s)}
 .sc-rel .icn::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 45%);pointer-events:none}
-@keyframes icCycle{0%,14%{opacity:1}18%,97%{opacity:0}100%{opacity:1}}
+@keyframes icCycle{0%,12%{opacity:1}15.5%,97.5%{opacity:0}100%{opacity:1}}
 @keyframes floatY{50%{transform:translateY(-10px)}}
 .sc-rel .orb4{position:absolute;left:240px;top:240px;transform-style:preserve-3d;animation:spinZ 16s linear infinite}
 @keyframes spinZ{to{transform:rotateZ(360deg)}}
@@ -1515,7 +1515,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
  </div>
   <div class="wrap">
     <div class="bento" id="meta">
-      <div class="bc b-apps"><span class="bk" data-i18n="m.1">Yayındaki uygulama</span><b class="bn"><span id="bnApps">06</span></b><span class="bsub" data-i18n="m.1s">App Store ve Google Play’de</span><div class="hand" id="fan" aria-hidden="true"></div></div>
+      <div class="bc b-apps"><span class="bk" data-i18n="m.1">Yayındaki uygulama</span><b class="bn"><span id="bnApps">07</span></b><span class="bsub" data-i18n="m.1s">App Store ve Google Play’de</span><div class="hand" id="fan" aria-hidden="true"></div></div>
       <div class="bc b-plat"><span class="bk">Platform</span><div class="plats" id="platChips"></div></div>
       <div class="bc b-lang"><span class="bk" data-i18n="m.3">Dil desteği</span><span class="word" id="lword">Merhaba</span><div class="lpills" id="lpills"><i class="on">TR</i><i>EN</i><i>DE</i></div></div>
       <div class="bc b-time"><span class="bk" data-i18n="m.4">İzmir · yerel saat</span><b class="bn" id="clock2">--:--</b><div class="day" aria-hidden="true"><div class="dtrack"><i id="dayDot"></i></div><div class="dlab"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div></div>
@@ -1528,7 +1528,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   <div class="wrap">
     <div class="lead">
       <span class="cap" data-i18n="work.k">Seçili işler</span>
-      <h2 class="h2 sw"><span data-i18n="work.h1">Altı ürün, altı farklı problem.</span> <span class="dim" data-i18n="work.h2">Hepsi yayında, hepsi kullanılıyor.</span></h2>
+      <h2 class="h2 sw"><span data-i18n="work.h1">Yedi ürün, yedi farklı problem.</span> <span class="dim" data-i18n="work.h2">Hepsi yayında, hepsi kullanılıyor.</span></h2>
     </div>
     <div class="stack" id="stack"></div>
   </div>
@@ -1725,7 +1725,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       <a class="tlink" href="https://linkedin.com/in/veysel-bilici" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="tlink" href="https://github.com/Veyselbilici" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="tlink" href="https://medium.com/@veyselbilici2000" target="_blank" rel="noopener">Medium ↗</a>
-      <a class="tlink" href="https://play.google.com/store/apps/dev?id=8939977021856772994" target="_blank" rel="noopener">Google Play ↗</a>
+      <a class="tlink" href="https://play.google.com/store/apps/dev?id=8939977021856772994&hl=tr" target="_blank" rel="noopener">Google Play ↗</a>
     </div>
     <footer><span class="cap">© 2026 Web Sitem</span><span class="cap"><span id="clock">--:--</span> · İzmir</span></footer>
   </div>
@@ -1798,13 +1798,24 @@ const IMG={
  'camella_en-2.webp':[600,1304],'camella_en-3.webp':[600,1304],'periyodoz_en-2.webp':[508,1100],'periyodoz_en-3.webp':[508,1100],'periyodoz_en-4.webp':[508,1100],
  'zartzurt_en-1.webp':[619,1100],'zartzurt_en-2.webp':[619,1100],'zartzurt_en-3.webp':[619,1100],'tadfit_tr-4.webp':[600,1300],'tadfit_en-4.webp':[600,1300]};
 for(let i=1;i<=8;i++)IMG[`memurol_tr-${i}.webp`]=[508,1100];
+for(let i=1;i<=7;i++){IMG[`zinglo_tr-${i}.webp`]=[506,1100];IMG[`zinglo_en-${i}.webp`]=[506,1100]}
 for(let i=1;i<=7;i++){IMG[`tadfit_oz-tr-${i}.webp`]=[720,900];IMG[`tadfit_oz-en-${i}.webp`]=[720,900]}
 const img=(f,alt,extra='')=>`<img src="${A+f}" alt="${alt}" width="${IMG[f][0]}" height="${IMG[f][1]}" ${extra}>`;
 
 const APPS=[
+ {id:'zinglo',ac:'#3E8BF0',n:'Zinglo Words',bg:'#F4E9CC',fg:'#16264A',icon:'icon-zinglo.webp',isNew:true,
+  shots:['zinglo_tr-1.webp','zinglo_tr-2.webp','zinglo_tr-3.webp'],more:['zinglo_tr-4.webp','zinglo_tr-5.webp','zinglo_tr-6.webp','zinglo_tr-7.webp'],
+  shotsEn:['zinglo_en-1.webp','zinglo_en-2.webp','zinglo_en-3.webp'],moreEn:['zinglo_en-4.webp','zinglo_en-5.webp','zinglo_en-6.webp','zinglo_en-7.webp'],
+  ios:'https://apps.apple.com/tr/app/zinglo-words-kelime-oyunu/id6839387738?l=tr',play:null,site:'https://zinglogames.github.io/',pid:'com.zinglo.words',
+  links:[['privacy','https://zinglogames.github.io/gizlilik/'],['terms','https://zinglogames.github.io/kosullar/'],['support','https://zinglogames.github.io/destek/'],['delete','https://zinglogames.github.io/hesap-silme/']],
+  tag:{tr:'Harfleri birleştir, kelime bul, dünyayı gez.',en:'Connect letters, find words, see the world.'},
+  d:{tr:'Harf çarkındaki harfleri birleştirip çapraz bulmacayı doldurduğun bir kelime oyunu. Her bölüm seni yeni bir şehre götürür: bulmacayı çöz, şehrin pulunu topla, kartpostal albümünü doldur. Türkçe ve İngilizce bulmacalar, kayıt gerekmez.',en:'A word game where you swipe letters on a wheel to fill the crossword. Every level takes you to a new city: solve the puzzle, collect the city’s stamp and fill your postcard album. Puzzles in Turkish and English, no sign-up needed.'},
+  cat:{tr:'Oyun · Kelime',en:'Games · Word'},plat:{tr:'iOS · Android yakında',en:'iOS · Android soon'},langs:'TR · EN',tech:'Expo · React Native · Supabase · RevenueCat',
+  f:{tr:[['15 şehir, 240 bölüm','Her dilde 120 bölüm; her bulmaca seni yeni bir şehre götürür.'],['Günlük bulmaca','Her gün yeni bulmaca, seri ve 7 günlük giriş ödülleri.'],['Kelime defteri','Bulduğun kelimelerin anlamları ve İngilizce/Türkçe karşılıkları.'],['Çevrimdışı oyna','İnternet olmadan oyna; ilerlemen bağlanınca yedeklenir.']],
+     en:[['15 cities, 240 levels','120 levels in each language; every puzzle takes you to a new city.'],['Daily puzzle','A new puzzle every day, with streaks and 7-day login rewards.'],['Word book','Meanings of the words you find and their Turkish/English translations.'],['Play offline','Play without internet; your progress is backed up when you are online.']]}},
  {id:'memurol',ac:'#5B8CFF',n:'MemurOl',bg:'#0B3A8F',fg:'#F3E3B5',icon:'icon-memurol.webp',isNew:true,
   shots:['memurol_tr-1.webp','memurol_tr-2.webp','memurol_tr-3.webp'],more:['memurol_tr-4.webp','memurol_tr-5.webp','memurol_tr-6.webp','memurol_tr-7.webp','memurol_tr-8.webp'],
-  ios:'https://apps.apple.com/tr/app/memurol-kpss-i-lan-atama/id6838327121',play:null,site:'https://memurol.github.io/',pid:'com.memurol.app',
+  ios:'https://apps.apple.com/tr/app/memurol-kpss-i-lan-atama/id6838327121?l=tr',play:null,site:'https://memurol.github.io/',pid:'com.memurol.app',
   links:[['privacy','https://memurol.github.io/gizlilik/'],['terms','https://memurol.github.io/kosullar/'],['support','https://memurol.github.io/destek/'],['delete','https://memurol.github.io/hesap-silme/']],
   tag:{tr:'Çalış, başvur, memur ol.',en:'Study, apply, get the job.'},
   d:{tr:'KPSS memur ilanlarını resmî kaynaklardan derleyip öğrenimin, bölümün, puanın ve yaşınla tek tek karşılaştıran ilan ve atama asistanı. Reklamsız; hiçbir kamu kurumuyla bağlantısı yoktur.',en:'A listings and placement assistant that gathers KPSS public-sector job listings from official sources and checks each one against your education, field, score and age. Ad-free and independent of any public body.'},
@@ -1813,7 +1824,7 @@ const APPS=[
      en:[['Eligibility check','Every requirement shown with the listing’s own sentence: eligible, check, or not a match.'],['Application guide','Step-by-step application, a document checklist and deadline reminders.'],['Listings map of Turkey','Open public-sector listings province by province, one tap away.'],['Preference analysis','See your chances from past cut-off scores and catch picks you will never reach.']]}},
  {id:'camella',ac:'#F0B98A',n:'Camella',bg:'#EFE3D2',fg:'#2A1A12',icon:'icon-camella.webp',isNew:true,
   shots:['camella_tr-1.webp','camella_tr-3.webp','camella_tr-2.webp'],shotsEn:['camella_en-1.webp','camella_en-3.webp','camella_en-2.webp'],
-  ios:'https://apps.apple.com/tr/app/id6835137694',play:'https://play.google.com/store/apps/details?id=com.camella.app',site:'https://camella.pages.dev/',pid:'com.camella.app',
+  ios:'https://apps.apple.com/tr/app/id6835137694?l=tr',play:'https://play.google.com/store/apps/details?id=com.camella.app&hl=tr',site:'https://camella.pages.dev/',pid:'com.camella.app',
   links:[['privacy','https://camella.pages.dev/privacy/'],['terms','https://camella.pages.dev/terms/'],['support','https://camella.pages.dev/support/'],['delete','https://camella.pages.dev/delete-account/']],
   tag:{tr:'Tek bir selfie, başka bir on yıl.',en:'One selfie, another decade.'},
   d:{tr:'Bir selfie’yi farklı on yılların fotoğraf diline taşıyan yapay zekâ stüdyosu. Fotoğraflar sunucuda saklanmaz, hesap açmak gerekmez.',en:'An AI photo studio that carries a selfie into the photographic language of other decades. Photos are never stored on a server and no account is needed.'},
@@ -1822,7 +1833,7 @@ const APPS=[
      en:[['Ten era looks','From a 1958 studio portrait to a 2009 night flash; Yeşilçam poster, booth strip, 90s yearbook.'],['Pet mode','Royal court, Renaissance, space age and holiday card looks for cats and dogs.'],['Privacy first','A photo is processed only with consent and only to make a print. Never stored.'],['Three languages','Turkish, English and German interface and store content.']]}},
  {id:'tadfit',ac:'#C6EF6A',n:'TadFit',bg:'#111310',fg:'#E6F5C4',icon:'icon-tadfit.webp',video:'tadfit-neyesem-tr.mp4',videoEn:'tadfit-neyesem-en.mp4',reels:['kiler','fotograf'],more:['tadfit_tr-4.webp'],moreEn:['tadfit_en-4.webp'],campaign:7,
   shots:['tadfit_tr-1.webp','tadfit_tr-2.webp','tadfit_tr-3.webp'],shotsEn:['tadfit_en-1.webp','tadfit_tr-2.webp','tadfit_tr-3.webp'],
-  ios:'https://apps.apple.com/tr/app/tadfit-kalori-ve-diyet-plan%C4%B1/id6827642034',play:'https://play.google.com/store/apps/details?id=com.tadfit.app',site:'https://vb-tech-labs.vercel.app/tadfit.html',pid:'com.tadfit.app',
+  ios:'https://apps.apple.com/tr/app/tadfit-kalori-ve-diyet-plan%C4%B1/id6827642034?l=tr',play:'https://play.google.com/store/apps/details?id=com.tadfit.app&hl=tr',site:'https://vb-tech-labs.vercel.app/tadfit.html',pid:'com.tadfit.app',
   links:[['privacy','https://vb-tech-labs.vercel.app/privacy-tadfit.html'],['terms','https://vb-tech-labs.vercel.app/tadfit-terms.html'],['support','https://vb-tech-labs.vercel.app/tadfit-support.html'],['delete','https://vb-tech-labs.vercel.app/tadfit-hesap-silme.html']],
   tag:{tr:'Lezzetten vazgeçmeden fit kal.',en:'Stay fit without losing flavour.'},
   d:{tr:'Boy, kilo, hedef ve alerjilere göre kişisel beslenme planı. Barkodu okut, kalori ve makrolar anında hesaplansın.',en:'A personal nutrition plan from height, weight, goals and allergies. Scan a barcode and calories and macros are counted instantly.'},
@@ -1831,7 +1842,7 @@ const APPS=[
      en:[['Personal plan','A 7-day nutrition plan with calorie and macro targets for your profile.'],['Barcode logging','Scan a product and the meal is logged in seconds.'],['Water and weight','Daily water goal and weight trend on one screen.'],['Motivation','Streaks, badges and challenges that build the habit.']]}},
  {id:'periyodoz',ac:'#6CC8E4',n:'PeriyoDoz',bg:'#E3EEF2',fg:'#0E2B37',icon:'icon-periyodoz.webp',
   shots:['periyodoz_tr-3.webp','periyodoz_tr-2.webp','periyodoz_tr-4.webp'],shotsEn:['periyodoz_en-3.webp','periyodoz_en-2.webp','periyodoz_en-4.webp'],
-  ios:'https://apps.apple.com/tr/app/periyodoz-i-la%C3%A7-sa%C4%9Fl%C4%B1k-takibi/id6813403404',play:'https://play.google.com/store/apps/details?id=com.periyodoz.app',site:'https://vb-tech-labs.vercel.app/periyodoz.html',pid:'com.periyodoz.app',
+  ios:'https://apps.apple.com/tr/app/periyodoz-i-la%C3%A7-sa%C4%9Fl%C4%B1k-takibi/id6813403404?l=tr',play:'https://play.google.com/store/apps/details?id=com.periyodoz.app&hl=tr',site:'https://vb-tech-labs.vercel.app/periyodoz.html',pid:'com.periyodoz.app',
   links:[['privacy','https://vb-tech-labs.vercel.app/privacy-periyodoz.html'],['delete','https://vb-tech-labs.vercel.app/periyodoz-hesap-silme.html']],
   tag:{tr:'İlacınız, ölçümleriniz, aileniz. Tek uygulamada.',en:'Your medication, your vitals, your family. In one app.'},
   d:{tr:'Akıllı ilaç hatırlatma, etkileşim uyarıları, tansiyon ve şeker kaydı ile aile ve bakıcı takibi. KVKK ve GDPR’a uygun.',en:'Smart medication reminders, interaction warnings, blood pressure and glucose logs, and family and caregiver tracking. KVKK and GDPR compliant.'},
@@ -1840,7 +1851,7 @@ const APPS=[
      en:[['Dose reminders','Add a medicine with one scan and doses are scheduled automatically.'],['Interaction warnings','Alerts for medicines that should not be taken together.'],['Vitals log','Blood pressure, glucose, water and sleep in one place.'],['Family and carers','Track loved ones’ medication together. A cycle diary is included.']]}},
  {id:'zartzurt',ac:'#FFB21C',n:'Zart Zurt',bg:'#FFB21C',fg:'#2A1300',icon:'icon-zartzurt.webp',video:'zartzurt.mp4',
   shots:['zartzurt_tr-1.webp','zartzurt_tr-2.webp','zartzurt_tr-3.webp'],shotsEn:['zartzurt_en-1.webp','zartzurt_en-2.webp','zartzurt_en-3.webp'],
-  ios:'https://apps.apple.com/tr/app/zart-zurt-%C5%9Faka-troll-sesler/id6809407795',play:'https://play.google.com/store/apps/details?id=com.zartzurt.app',site:'https://vb-tech-labs.vercel.app/zart-zurt.html',pid:'com.zartzurt.app',
+  ios:'https://apps.apple.com/tr/app/zart-zurt-%C5%9Faka-troll-sesler/id6809407795?l=tr',play:'https://play.google.com/store/apps/details?id=com.zartzurt.app&hl=tr',site:'https://vb-tech-labs.vercel.app/zart-zurt.html',pid:'com.zartzurt.app',
   links:[['privacy','https://vb-tech-labs.vercel.app/zart-zurt-privacy-policy.html'],['terms','https://vb-tech-labs.vercel.app/zart-zurt-terms.html'],['support','https://vb-tech-labs.vercel.app/zart-zurt-support.html']],
   tag:{tr:'Türkiye’nin komik ses tahtası.',en:'Turkey’s funniest soundboard.'},
   d:{tr:'100’den fazla şaka ve efekt sesi, çizgi film animasyonları ve salla değiştir modu. Çevrimdışı çalışır, veri toplamaz.',en:'Over 100 prank and effect sounds, cartoon animations and a shake-to-change mode. Works offline and collects no data.'},
@@ -1849,7 +1860,7 @@ const APPS=[
      en:[['100+ sounds','Famous lines, troll and effect sounds sorted into categories.'],['Shake to change','Shake the phone and the pitch changes.'],['Offline','Works without an internet connection.'],['No data collected','No account, no tracking.']]}},
  {id:'falio',ac:'#B69AF8',n:'Falio',bg:'#1B0D38',fg:'#F4E4BC',icon:'icon-falio.webp',video:'falio.mp4',
   shots:['falio_s2.webp','falio_s3.webp','falio_s1.webp'],
-  ios:null,play:'https://play.google.com/store/apps/details?id=com.veysel35.Falio',site:'https://vb-tech-labs.vercel.app/app/',pid:'com.veysel35.Falio',
+  ios:null,play:'https://play.google.com/store/apps/details?id=com.veysel35.Falio&hl=tr',site:'https://vb-tech-labs.vercel.app/app/',pid:'com.veysel35.Falio',
   links:[['privacy','https://vb-tech-labs.vercel.app/privacy-falio.html'],['instagram','https://www.instagram.com/falioapp']],
   tag:{tr:'Yıldızların ve falın gizemini çözün.',en:'Unlock the mystery of stars and fortune.'},
   d:{tr:'Günlük burç yorumları, canlı fal ve tarot oturumları, kahve falı ve astroloji içerikleri.',en:'Daily horoscopes, live fortune and tarot sessions, coffee-cup reading and astrology content.'},
@@ -1862,7 +1873,7 @@ const EXP=[
  {r:{tr:'Software Engineer, Mobil ve Full-Stack',en:'Software Engineer, Mobile & Full-Stack'},o:'Algoraft Yazılım Çözümleri · İzmir',d:{tr:'Mar 2026 – Bugün',en:'Mar 2026 – Present'},
   p:{tr:'Çok katmanlı mimariyle mobil ve full-stack ürünler. Şubat 2026’da stajyer olarak başladım; React Native ve PostgreSQL ile çalışan yazılım mühendisliği rolünden bugünkü pozisyonuma geçtim.',en:'Mobile and full-stack products on a multi-tier architecture. I joined as an intern in February 2026 and moved through a software engineer role with React Native and PostgreSQL into my current position.'}},
  {r:{tr:'Kurucu ve geliştirici',en:'Founder and developer'},o:'VB Tech Labs',d:{tr:'Paralel · Bugün',en:'Alongside · Present'},
-  p:{tr:'Kendi mobil yazılım stüdyom. Altı uygulamanın tasarımı, mimarisi, geliştirmesi, gizlilik altyapısı ve mağaza yayını.',en:'My own mobile software studio. Design, architecture, development, privacy infrastructure and store release for six apps.'}},
+  p:{tr:'Kendi mobil yazılım stüdyom. Yedi uygulamanın tasarımı, mimarisi, geliştirmesi, gizlilik altyapısı ve mağaza yayını.',en:'My own mobile software studio. Design, architecture, development, privacy infrastructure and store release for seven apps.'}},
  {r:{tr:'Bilgisayar Mühendisliği Stajyeri',en:'Computer Engineering Intern'},o:{tr:'T.C. Ulaştırma ve Altyapı Bakanlığı · İzmir',en:'Ministry of Transport and Infrastructure · İzmir'},d:{tr:'Haz – Ağu 2025',en:'Jun – Aug 2025'},
   p:{tr:'React.js ve nesne yönelimli programlama ile kurum içi yazılım çalışmaları.',en:'Internal software work with React.js and object-oriented programming.'}},
  {r:{tr:'Müşteri Hizmetleri Temsilcisi',en:'Customer Service Representative'},o:'Vodafone',d:{tr:'Nis – Ara 2023',en:'Apr – Dec 2023'},
@@ -1880,7 +1891,7 @@ const T={tr:{},en:{
  'proc.h2':'Five steps, one flow.','ly.1':'Interface','ly.2':'Services','ly.3':'Data',
  'wall.k':'User experience','dh.k':'Product dashboard','dh.h1':'Shipping is not the end.','dh.h2':'Every release is watched, measured and improved.','wall.h1':'In their users’ words.','wall.h2':'From App Store and Google Play reviews.','wall.note':'Representative reviews and figures · replaced with store data at launch','lab.k':'Lab','lab.h1':'Experiments after hours.','lab.h2':'Not a product, a playground.','lab.tag':'Web game · Real-time','lab.p':'A multiplayer party-game platform you join with a link, no install. Rooms, invite links, bots that fill empty seats and live chat. Everyone plays at the same moment.','lab.m1':'Spy Among Us','lab.m1d':'Everyone knows the place but one.','lab.m2':'Quiz Clash','lab.m2d':'Speed bonus, combos and jokers.','lab.m3':'Code Breaker','lab.m3d':'Letters reveal, first to solve wins.','lab.m4':'Closest Guess','lab.m4d':'No exact answer, closest wins.','lab.cta':'Play','lab.note':'Runs on a free server, the first load can take a few seconds.','lab.on':'online','lab.qk':'Quiz Clash · 3/10','lab.q':'Which planet has the most known moons?','lab.o3':'Uranus','lab.o4':'Neptune','lab.combo':'Combo','lab.demo':'illustrative screen',
  'hero.cta1':'Explore the products','hero.cta2':'About me','d3.g':'Grid','d3.c':'Content','d3.k':'Components','d3.a':'Interaction','d3.l':'live','ar.req':'Request','ar.res':'Response','m.1s':'On the App Store and Google Play','wall.hint':'Drag, or tap a screen','hs.0':'01 · Design','hs.1':'02 · Product','hs.2':'03 · Engineering','hs.k':'Scroll',
- 'work.k':'Selected work','work.h1':'Six products, six different problems.','work.h2':'All live, all in use.',
+ 'work.k':'Selected work','work.h1':'Seven products, seven different problems.','work.h2':'All live, all in use.',
  'eng.k':'Engineering','eng.h1':'A beautiful screen is only as good as the system behind it.','eng.h2':'I build both together.',
  'ar.c1':'01 · Client','ar.c2':'02 · Edge and API','ar.c3':'03 · Business logic','ar.c4':'04 · Data and intelligence','ar.n3':'Layered services','ar.n4':'KVKK · GDPR compliant','ar.n5':'AI',
  'pr.1u':'platforms','pr.1':'One codebase and one design language for iOS and Android.','pr.2u':'excess data','pr.2':'I collect only what is needed. Account and data deletion ship with every product.','pr.3u':'languages','pr.3':'Localised product and store content in Turkish, English and German.','pr.4':'A testable, layered architecture that holds together as it grows.',
@@ -2344,7 +2355,7 @@ const DH={tr:{title:'Genel bakış',demo:'Temsili veri',nav:['Genel bakış','Uy
  en:{title:'Overview',demo:'Illustrative data',nav:['Overview','Apps','Releases','Reviews','Settings'],k:['Active users','Daily sessions','Crash-free sessions','Average rating'],chart:'Active users · 90 days',plat:'Platform split',apps:'By app',rel:'Weekly releases and updates',feed:'Recent events',
   ev:[['Camella · new build live on the App Store','2 min'],['TadFit · new 5-star review','14 min'],['PeriyoDoz · reminder service updated','1 h'],['Zart Zurt · 12 new sounds added','3 h'],['Falio · Android build approved','5 h']]}};
 const DHK=[[12480,'+18%',v=>Math.round(v).toLocaleString(lang==='tr'?'tr-TR':'en-US')],[41.2,'+9%',v=>v.toFixed(1)+'K'],[99.6,'+0.3',v=>(lang==='tr'?'%':'')+v.toFixed(1).replace('.',lang==='tr'?',':'.')+(lang==='tr'?'':'%')],[4.7,'+0.2',v=>v.toFixed(1).replace('.',lang==='tr'?',':'.')]];
-const DHA=[6,36,22,16,12,8];
+const DHA=[4,6,34,21,16,11,8];
 let dhEls=null;
 function series(seed,n,base,grow,noise){let s=seed;const r=()=>(s=(s*16807)%2147483647)/2147483647;const o=[];for(let i=0;i<n;i++){o.push(base+grow*i/n+(r()-.5)*noise+Math.sin(i/3.2)*noise*.35)}return o}
 function pathOf(arr,w,h,pad){const mx=Math.max(...arr),mn=Math.min(...arr);return arr.map((v,i)=>`${i?'L':'M'}${(pad+i*(w-2*pad)/(arr.length-1)).toFixed(1)} ${(h-pad-(v-mn)/(mx-mn||1)*(h-2*pad)).toFixed(1)}`).join(' ')}
@@ -2500,8 +2511,8 @@ const TERM=()=>[
   `  <span class="k">"company"</span>: <span class="s">"Algoraft · Mobile &amp; Full-Stack"</span>,`,
   `  <span class="k">"studio"</span>: <span class="s">"VB Tech Labs"</span>,`,
   `  <span class="k">"location"</span>: <span class="s">"İzmir, TR"</span>,`,
-  `  <span class="k">"shipped"</span>: [<span class="s">"Falio"</span>, <span class="s">"Zart Zurt"</span>, <span class="s">"PeriyoDoz"</span>, <span class="s">"TadFit"</span>, <span class="s">"Camella"</span>, <span class="s">"MemurOl"</span>]`,
-  '}','<span class="p">~</span> <span class="k">ls</span> apps/','falio/  zart-zurt/  periyodoz/  tadfit/  camella/  memurol/'];
+  `  <span class="k">"shipped"</span>: [<span class="s">"Falio"</span>, <span class="s">"Zart Zurt"</span>, <span class="s">"PeriyoDoz"</span>, <span class="s">"TadFit"</span>, <span class="s">"Camella"</span>, <span class="s">"MemurOl"</span>, <span class="s">"Zinglo Words"</span>]`,
+  '}','<span class="p">~</span> <span class="k">ls</span> apps/','falio/  zart-zurt/  periyodoz/  tadfit/  camella/  memurol/  zinglo-words/'];
 let termTimer=null;
 function renderTerm(anim){
   const lines=TERM(),pre=$('#termPre'); clearInterval(termTimer);
