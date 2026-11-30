@@ -20,13 +20,24 @@ const PLAY='<svg viewBox="0 0 24 24"><path d="M4.2 2.6c-.3.3-.4.7-.4 1.2v16.4c0 
 /* Link-preview titles use the app's exact App Store name where one is given here. */
 const STORE_NAME={memurol:'MemurOl: KPSS İlan & Atama',zinglo:'Zinglo Words: Kelime Oyunu',camella:'Camella: Retro AI Fotoğraf',tadfit:'TadFit: Kalori ve Diyet Planı',periyodoz:'PeriyoDoz: İlaç Sağlık Takibi',zartzurt:'Zart Zurt: Şaka, Troll Sesler',falio:'Falio: Astroloji, Rüya & Fal'};
 
+/* Link-preview descriptions: the store's own promotional text (App Store TR; Google Play short
+   description for apps that are not on the App Store). Falls back to the first sentence of d.tr. */
+const STORE_PROMO={
+ zinglo:'Her gün yeni bir bulmaca! Harfleri birleştir, kelimeleri bul, şehir şehir dünyayı gez ve pul albümünü doldur.',
+ memurol:'Sana uyan kamu ilanlarını tek yerde gör. Her şartı ilandaki cümlesiyle kontrol et, son günü kaçırma, KPSS tercih listeni doğru kur.',
+ camella:'Senin selfie’n, başka bir on yıl. Yeni stiller: 90’lar Yıllığı, Y2K Parıltı ve Yeşilçam Afişi. İlk baskı bizden.',
+ tadfit:'Kişisel beslenme planın, kalori ve su takibin ve alerjine uygun tarifler tek uygulamada.',
+ periyodoz:'İlaçlarınızı, su tüketiminizi ve günlük döngülerinizi tek bir uygulamadan kolayca takip edin.',
+ zartzurt:'Arkadaşlarını trolle! En komik fenomen replikleri, zart zurt ve şaka sesleri.',
+ falio:'Kahve falı, rüyaların gizemi ve burçların rehberliği. Hepsi Falio’da!'};
+
 const avail=a=>a.ios&&a.play?'iPhone ve Android için ücretsiz':a.ios?'iPhone için ücretsiz · Android yakında':'Android için ücretsiz · iPhone yakında';
 const availTag=a=>a.ios&&a.play?'Ücretsiz · iOS ve Android':a.ios?'Ücretsiz · iOS':'Ücretsiz · Android';
 
 function page(a){
   const url=`${SITE}${a.id}/`, img=`${SITE}assets/og/${a.id}.jpg`;
   const title=STORE_NAME[a.id]||`${a.n} · ${a.tag.tr}`;
-  const desc=`${avail(a)}. ${firstSentence(a.d.tr)}`;
+  const desc=`${avail(a)}. ${STORE_PROMO[a.id]||firstSentence(a.d.tr)}`;
   return `<!doctype html>
 <html lang="tr">
 <meta charset="utf-8">
