@@ -1062,11 +1062,16 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .d-share:hover{background:var(--bg-3);box-shadow:inset 0 0 0 1px var(--fg-2)}
 .d-share:active{transform:scale(.97)}
 .d-share svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.d-shares{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.d-shares .d-share{margin-top:0}
+.btn .dlico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn.ok{color:var(--ac);border-color:color-mix(in srgb,var(--ac) 60%,transparent)}
 .d-share.ok{color:var(--ac);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 60%,transparent)}
 /* phones: one tall primary store button, a quieter second store, then a full-width share */
 .touch .d-side .stores{flex-direction:column}
 .touch .d-side .store{justify-content:center;min-height:52px;font-size:15.5px;border-radius:14px}
 .touch .d-side .store.alt{min-height:46px;font-size:14px}
+.touch .d-shares{flex-direction:column;gap:8px;margin-top:0}
 .touch .d-share{width:100%;min-height:48px;margin-top:0;font-size:15px;border-radius:14px}
 .gallery{display:flex;gap:16px;overflow-x:auto;padding:56px var(--gut-r) 0 max(var(--gut),calc((100vw - var(--maxw))/2 + 20px));scrollbar-width:none;cursor:grab;align-items:flex-start}
 .gallery::-webkit-scrollbar{display:none}
@@ -1957,9 +1962,9 @@ $$('[data-i18n]').forEach(el=>{T.tr[el.dataset.i18n]=T.tr[el.dataset.i18n]||el.t
 $$('[data-i18n-html]').forEach(el=>{T.tr[el.dataset.i18nHtml]=el.innerHTML.trim()});
 T.tr['ct.copied']='Kopyalandı';
 const UI={tr:{see:'İncele',back:'Tüm ürünler',cat:'Kategori',plat:'Platform',langs:'Diller',tech:'Teknoloji',pkg:'Paket',links:'Bağlantılar',next:'Sıradaki',site:'Tanıtım sayfası',soon:'App Store · yakında',app:'App Store’dan ücretsiz indir',gp:'Google Play’den ücretsiz indir',
-  privacy:'Gizlilik politikası',terms:'Kullanım koşulları',support:'Destek',delete:'Hesap ve veri silme',instagram:'Instagram',newb:'Yeni',try:'Dene',pet:'Evcil hayvan · Rönesans',camp:'Kampanya',campH:'Mağaza ve sosyal medya için hazırlanan tanıtım serisi.',before:'Önce',after:'Sonra',looksH:'Bir selfie, üç dönem.',looksP:'Kaydırıcıyı sürükleyerek orijinal fotoğrafı seçtiğiniz stille karşılaştırın.',ai:'Örnek görseller yapay zekâ ile üretilmiştir.',watch:'Tanıtım videosu',watchP:'Uygulamayı kısa bir videoda görün.',feat:'Öne çıkanlar',shK:'İndir ve paylaş',shH:'Telefonla okut, doğrudan mağazaya git.',shP:'Kamerayı QR koda tutun ya da bağlantıyı bir arkadaşınıza gönderin. Telefonunuzdan açtıysanız buton sizi doğru mağazaya götürür.',dl:'Ücretsiz indir',shBtn:'Paylaş',smart:'Akıllı',smartS:'iPhone ve Android',smartN:'Tek QR: iPhone App Store’a, Android Google Play’e gider.',smartPending:'Alan adı bağlanınca bu QR akıllı yönlendirme bağlantısını kullanacak. Şimdilik ürün sayfasını açıyor.',iosSoon:'iOS sürümü yakında',andSoon:'Android sürümü yakında',gpSoon:'Google Play · yakında',mail:'E-posta',copyL:'Bağlantıyı kopyala',copied:'Kopyalandı',scan:'Telefon kamerasıyla okutun.',scanH:'Telefonunla okut',scanP:'iPhone’da App Store, Android’de Google Play açılır.',shareApp:'Uygulamayı paylaş',linkCopied:'Bağlantı kopyalandı',shareText:'Ücretsiz indir'},
+  privacy:'Gizlilik politikası',terms:'Kullanım koşulları',support:'Destek',delete:'Hesap ve veri silme',instagram:'Instagram',newb:'Yeni',try:'Dene',pet:'Evcil hayvan · Rönesans',camp:'Kampanya',campH:'Mağaza ve sosyal medya için hazırlanan tanıtım serisi.',before:'Önce',after:'Sonra',looksH:'Bir selfie, üç dönem.',looksP:'Kaydırıcıyı sürükleyerek orijinal fotoğrafı seçtiğiniz stille karşılaştırın.',ai:'Örnek görseller yapay zekâ ile üretilmiştir.',watch:'Tanıtım videosu',watchP:'Uygulamayı kısa bir videoda görün.',feat:'Öne çıkanlar',shK:'İndir ve paylaş',shH:'Telefonla okut, doğrudan mağazaya git.',shP:'Kamerayı QR koda tutun ya da bağlantıyı bir arkadaşınıza gönderin. Telefonunuzdan açtıysanız buton sizi doğru mağazaya götürür.',dl:'Ücretsiz indir',shBtn:'Paylaş',smart:'Akıllı',smartS:'iPhone ve Android',smartN:'Tek QR: iPhone App Store’a, Android Google Play’e gider.',smartPending:'Alan adı bağlanınca bu QR akıllı yönlendirme bağlantısını kullanacak. Şimdilik ürün sayfasını açıyor.',iosSoon:'iOS sürümü yakında',andSoon:'Android sürümü yakında',gpSoon:'Google Play · yakında',mail:'E-posta',copyL:'Bağlantıyı kopyala',copied:'Kopyalandı',scan:'Telefon kamerasıyla okutun.',scanH:'Telefonunla okut',scanP:'iPhone’da App Store, Android’de Google Play açılır.',shareApp:'Uygulamayı paylaş',sharePage:'Sayfayı paylaş',shareDl:'İndirme linkini paylaş',copyPage:'Sayfa linkini kopyala',copyDl:'İndirme linkini kopyala',dlLink:'İndirme linki',linkCopied:'Bağlantı kopyalandı',shareText:'Ücretsiz indir'},
  en:{see:'Explore',back:'All products',cat:'Category',plat:'Platform',langs:'Languages',tech:'Technology',pkg:'Package',links:'Links',next:'Next',site:'Product page',soon:'App Store · soon',app:'Download free on the App Store',gp:'Get it free on Google Play',
-  privacy:'Privacy policy',terms:'Terms of use',support:'Support',delete:'Account and data deletion',instagram:'Instagram',newb:'New',try:'Try it',pet:'Pet · Renaissance',camp:'Campaign',campH:'A promo series made for the stores and social media.',before:'Before',after:'After',looksH:'One selfie, three eras.',looksP:'Drag the slider to compare the original photo with the look you pick.',ai:'Sample images are AI-generated.',watch:'Promo video',watchP:'See the app in a short video.',feat:'Highlights',shK:'Download and share',shH:'Scan with your phone, land in the store.',shP:'Point your camera at the QR code or send the link to a friend. On a phone, the button takes you to the right store.',dl:'Download free',shBtn:'Share',smart:'Smart',smartS:'iPhone and Android',smartN:'One QR: iPhone goes to the App Store, Android to Google Play.',smartPending:'Once the domain is connected this QR will use the smart redirect link. For now it opens the product page.',iosSoon:'iOS version coming soon',andSoon:'Android version coming soon',gpSoon:'Google Play · soon',mail:'Email',copyL:'Copy link',copied:'Copied',scan:'Scan with your phone camera.',scanH:'Scan with your phone',scanP:'Opens the App Store on iPhone, Google Play on Android.',shareApp:'Share the app',linkCopied:'Link copied',shareText:'Free to download'}};
+  privacy:'Privacy policy',terms:'Terms of use',support:'Support',delete:'Account and data deletion',instagram:'Instagram',newb:'New',try:'Try it',pet:'Pet · Renaissance',camp:'Campaign',campH:'A promo series made for the stores and social media.',before:'Before',after:'After',looksH:'One selfie, three eras.',looksP:'Drag the slider to compare the original photo with the look you pick.',ai:'Sample images are AI-generated.',watch:'Promo video',watchP:'See the app in a short video.',feat:'Highlights',shK:'Download and share',shH:'Scan with your phone, land in the store.',shP:'Point your camera at the QR code or send the link to a friend. On a phone, the button takes you to the right store.',dl:'Download free',shBtn:'Share',smart:'Smart',smartS:'iPhone and Android',smartN:'One QR: iPhone goes to the App Store, Android to Google Play.',smartPending:'Once the domain is connected this QR will use the smart redirect link. For now it opens the product page.',iosSoon:'iOS version coming soon',andSoon:'Android version coming soon',gpSoon:'Google Play · soon',mail:'Email',copyL:'Copy link',copied:'Copied',scan:'Scan with your phone camera.',scanH:'Scan with your phone',scanP:'Opens the App Store on iPhone, Google Play on Android.',shareApp:'Share the app',sharePage:'Share the page',shareDl:'Share download link',copyPage:'Copy page link',copyDl:'Copy download link',dlLink:'Download link',linkCopied:'Link copied',shareText:'Free to download'}};
 /* Smart download link. Set SITE_URL to the final domain (e.g. https://example.com/) once it exists.
    Until then the page's own address is used when it is publicly reachable. */
 const SITE_URL='https://veyselbilici.github.io/web-sitem/';
@@ -1972,9 +1977,13 @@ const IS_TOUCH=IS_IOS||IS_AND; if(IS_TOUCH) document.documentElement.classList.a
 /* The one link we share for an app: its own page (/<id>/), which carries that app's link preview
    and opens the product page with the visitor's store in front. Built by tools/build-share-pages.js. */
 const pageUrl=a=>{const b=siteBase();return b?`${b}${a.id}/`:a.site};
+/* The direct link (/<id>/indir/): never shows the site on a phone, it goes straight to the right store.
+   On desktop it shows a small download card with both stores and a QR. */
+const dlUrl=a=>{const b=siteBase();return b?`${b}${a.id}/indir/`:(a.play||a.ios)};
+const DL_ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>';
 const SHARE_ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5"/><path d="M8 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-2"/></svg>';
-function shareApp(a,btn,label){
-  const u=UI[lang], url=pageUrl(a), text=`${a.n} · ${a.tag[lang]} ${u.shareText}:`;
+function shareApp(a,btn,kind){
+  const u=UI[lang], url=kind==='dl'?dlUrl(a):pageUrl(a), text=`${a.n} · ${a.tag[lang]} ${u.shareText}:`, label=null;
   if(IS_TOUCH&&navigator.share){ navigator.share({title:a.n,text,url}).catch(()=>{}); return }
   const done=()=>{ if(!btn) return; const t=btn.querySelector('span')||btn, old=label||t.textContent;
     btn.classList.add('ok'); t.textContent=u.linkCopied; clearTimeout(btn._t); btn._t=setTimeout(()=>{t.textContent=old;btn.classList.remove('ok')},1800) };
@@ -2300,7 +2309,7 @@ function renderDetail(id){
         <div><img class="d-icon" src="${A+a.icon}" alt="" width="88" height="88"><h1 style="view-transition-name:app-title">${a.n}</h1><p class="tag">${a.tag[lang]}</p></div>
         <div class="d-side">
           <div class="stores">${storeBtns(a)}</div>
-          <div class="d-get">${IS_TOUCH||typeof qrcode!=='function'?'':`<div class="d-qr" aria-hidden="true">${qrSvg(smartUrl(a)||pageUrl(a))}</div>`}<div class="d-gt">${IS_TOUCH?'':`<b>${u.scanH}</b><small>${u.scanP}</small>`}<button class="d-share" type="button" id="dShare">${SHARE_ICO}<span>${IS_TOUCH?u.shareApp:u.copyL}</span></button></div></div>
+          <div class="d-get">${IS_TOUCH||typeof qrcode!=='function'?'':`<div class="d-qr" aria-hidden="true">${qrSvg(dlUrl(a))}</div>`}<div class="d-gt">${IS_TOUCH?'':`<b>${u.scanH}</b><small>${u.scanP}</small>`}<div class="d-shares"><button class="d-share" type="button" data-share="page">${SHARE_ICO}<span>${IS_TOUCH?u.sharePage:u.copyPage}</span></button><button class="d-share" type="button" data-share="dl">${DL_ICO}<span>${IS_TOUCH?u.shareDl:u.copyDl}</span></button></div></div></div>
           <dl><dt>${u.cat}</dt><dd>${L(a.cat)}</dd><dt>${u.plat}</dt><dd>${L(a.plat)}</dd><dt>${u.langs}</dt><dd>${a.langs}</dd><dt>${u.tech}</dt><dd>${a.tech}</dd><dt>${u.pkg}</dt><dd style="font-family:var(--f-mono);font-size:12.5px">${a.pid}</dd></dl>
         </div>
       </div>
@@ -2324,6 +2333,7 @@ function renderDetail(id){
         <div class="sh-ctas">
           <a class="btn solid" id="smartDl" href="${a.play||a.ios}" target="_blank" rel="noopener">${u.dl} <span class="arr" aria-hidden="true">→</span></a>
           <button class="btn" type="button" id="nativeShare">${u.shBtn}</button>
+          <button class="btn" type="button" id="dlShare">${DL_ICO.replace('<svg','<svg class="dlico"')}<span>${u.dlLink}</span></button>
         </div>
         <div class="sh-links">
           <a target="_blank" rel="noopener" data-net="wa">WhatsApp</a>
@@ -2348,7 +2358,7 @@ function renderDetail(id){
     <a class="nextapp" href="#${nx.id}"><span><span class="cap">${u.next}</span><span class="n">${nx.n}</span></span><img src="${A+nx.icon}" alt="" width="72" height="72"></a>
   </div></section>`;
   bindGallery(); bindBA(); bindTabs(); bindShare(a);
-  const ds=$('#dShare'); ds.addEventListener('click',()=>shareApp(a,ds));
+  document.querySelectorAll('.d-share').forEach(b=>b.addEventListener('click',()=>shareApp(a,b,b.dataset.share)));
 }
 let gDown=false,gsx=0,gsl=0;
 addEventListener('pointermove',e=>{if(gDown){const g=$('#gallery'); if(g) g.scrollLeft=gsl-(e.clientX-gsx)}});
@@ -2373,8 +2383,9 @@ function bindShare(a){
   box.querySelectorAll('[data-net]').forEach(x=>x.href=nets[x.dataset.net]);
   const ns=$('#nativeShare');
   ns.addEventListener('click',()=>shareApp(a,ns));
+  const dsb=$('#dlShare'); dsb.addEventListener('click',()=>shareApp(a,dsb,'dl'));
   const cl=$('#copyLink'); cl.addEventListener('click',()=>{const done=()=>{cl.textContent=u.copied;setTimeout(()=>cl.textContent=u.copyL,1800)}; try{navigator.clipboard.writeText(link).then(done,done)}catch(e){done()}});
-  const setQ=k=>{const url=k==='ios'?a.ios:k==='play'?a.play:(smart||a.site); $('#qrBox').innerHTML=qrSvg(url)+`<img class="qlogo" src="${A+a.icon}" alt="">`;
+  const setQ=k=>{const url=k==='ios'?a.ios:k==='play'?a.play:dlUrl(a); $('#qrBox').innerHTML=qrSvg(url)+`<img class="qlogo" src="${A+a.icon}" alt="">`;
     $('#qUrl').textContent=k==='ios'?'App Store':k==='play'?'Google Play':u.smartS;
     $('#qNote').textContent=k==='smart'?(smart?u.smartN:u.smartPending):u.scan;
     box.querySelectorAll('.qseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.q===k)))};
