@@ -3,9 +3,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0C0F">
-<title>Web Sitem</title>
+<title>Veysel Bilici · Mobil ve Web Ürün Geliştirici</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Veysel Bilici · Bilgisayar mühendisi ve mobil ürün geliştirici">
+<meta name="description" content="Tasarımdan sunucuya, tek elden. Kullanıcı deneyimini sağlam bir mimariyle buluşturan mobil ve web ürünleri; 7 uygulama App Store ve Google Play’de.">
+<meta name="author" content="Veysel Bilici">
+<link rel="canonical" href="https://veyselbilici.github.io/web-sitem/">
+<!-- Favicon & app icons -->
+<link rel="icon" href="assets/brand/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="assets/brand/site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Veysel Bilici">
+<meta name="application-name" content="Veysel Bilici">
+<!-- Link previews (WhatsApp, LinkedIn, X, Telegram, iMessage) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Veysel Bilici">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://veyselbilici.github.io/web-sitem/">
+<meta property="og:title" content="Veysel Bilici · Mobil ve Web Ürün Geliştirici">
+<meta property="og:description" content="Tasarımdan sunucuya, tek elden. Kullanıcı deneyimini sağlam bir mimariyle buluşturan mobil ve web ürünleri; 7 uygulama App Store ve Google Play’de.">
+<meta property="og:image" content="https://veyselbilici.github.io/web-sitem/assets/brand/og-image.jpg">
+<meta property="og:image:secure_url" content="https://veyselbilici.github.io/web-sitem/assets/brand/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Veysel Bilici: Tasarımdan sunucuya, tek elden. 7 uygulamanın ikonları.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Veysel Bilici · Mobil ve Web Ürün Geliştirici">
+<meta name="twitter:description" content="Tasarımdan sunucuya, tek elden. Kullanıcı deneyimini sağlam bir mimariyle buluşturan mobil ve web ürünleri; 7 uygulama App Store ve Google Play’de.">
+<meta name="twitter:image" content="https://veyselbilici.github.io/web-sitem/assets/brand/og-image.jpg">
+<meta name="twitter:image:alt" content="Veysel Bilici: Tasarımdan sunucuya, tek elden.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Veysel Bilici","jobTitle":"Bilgisayar Mühendisi","url":"https://veyselbilici.github.io/web-sitem/","image":"https://veyselbilici.github.io/web-sitem/assets/brand/icon-512.png","sameAs":["https://www.linkedin.com/in/veysel-bilici","https://github.com/Veyselbilici","https://medium.com/@veyselbilici2000"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
@@ -2673,10 +2703,10 @@ function applyRoute(){
   const h=location.hash.slice(1), r=ROUTES.includes(h)?h:null;
   const prev=current; if(!prev) homeY=scrollY; current=r;
   $$('nav.links a[href="#hakkimda"]').forEach(a=>r==='hakkimda'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(r==='hakkimda'){ show('about'); scrollTo(0,true); document.title='Hakkımda · Web Sitem'; renderTerm(true) }
-  else if(r){ show('detail'); renderDetail(r); scrollTo(0,true); document.title=APPS.find(a=>a.id===r).n+' · Web Sitem' }
+  if(r==='hakkimda'){ show('about'); scrollTo(0,true); document.title='Hakkımda · Veysel Bilici'; renderTerm(true) }
+  else if(r){ show('detail'); renderDetail(r); scrollTo(0,true); document.title=APPS.find(a=>a.id===r).n+' · Veysel Bilici' }
   else{
-    show('home'); $('#detail').innerHTML=''; document.title='Web Sitem';
+    show('home'); $('#detail').innerHTML=''; document.title='Veysel Bilici · Mobil ve Web Ürün Geliştirici';
     if(pendingSection){const t=document.getElementById(pendingSection);pendingSection=null;requestAnimationFrame(()=>scrollTo(t,true))}
     else if(IDS.includes(prev)){const c=document.querySelector(`.panel[data-app="${prev}"]`);requestAnimationFrame(()=>scrollTo(c?c.getBoundingClientRect().top+scrollY-110:homeY,true))}
     else if(prev) requestAnimationFrame(()=>scrollTo(homeY,true));
