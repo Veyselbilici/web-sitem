@@ -34,5 +34,7 @@ Her uygulamanın kendi paylaşım linki var: `https://veyselbilici.github.io/web
 Bu sayfa WhatsApp, iMessage, Telegram, X ve LinkedIn'de o uygulamanın kendi önizlemesini (ikon, ad, "ücretsiz") gösterir
 ve ziyaretçiyi sitedeki ürün sayfasına götürür. Orada iPhone'da App Store, Android'de Google Play öne çıkar; masaüstünde iki mağaza ve QR kod görünür.
 
+İkinci link doğrudan indirme linkidir: `/<id>/indir/` (ör. `/memurol/indir/`). Telefonda siteyi hiç göstermeden iPhone'u App Store'a, Android'i Google Play'e götürür; kendi önizlemesi ("Ücretsiz indir") vardır. Masaüstünde iki mağaza butonu ve QR olan küçük bir indirme kartı açılır.
+
 Yeni uygulama eklendiğinde veya uygulama bilgisi değiştiğinde: `node tools/build-share-pages.js`
-(`<id>/index.html` ve `assets/og/<id>.jpg` dosyalarını yeniden üretir; önizleme görselleri için Playwright gerekir).
+(`<id>/index.html`, `<id>/indir/index.html`, `assets/og/<id>.jpg` ve `assets/og/<id>-indir.jpg` dosyalarını yeniden üretir; önizleme görselleri için Playwright gerekir).
