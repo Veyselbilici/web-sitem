@@ -27,3 +27,12 @@ python3 -m http.server 8080
 - Hakkımda sayfasındaki "Kod aktivitesi" ve "Teknoloji dağılımı" grafikleri örnek veriyle çalışıyor ("temsili" etiketli). Yayından önce gerçek verilerle değiştirilmeli. İlgili veriler `index.html` içinde `MIX` sabitinde ve `renderDash` fonksiyonunda.
 - Ctrl+K / ⌘K hızlı menüyü açar.
 - Henüz yayında değil.
+
+## Uygulama paylaşım sayfaları
+
+Her uygulamanın kendi paylaşım linki var: `https://veyselbilici.github.io/web-sitem/<id>/` (ör. `/memurol/`).
+Bu sayfa WhatsApp, iMessage, Telegram, X ve LinkedIn'de o uygulamanın kendi önizlemesini (ikon, ad, "ücretsiz") gösterir
+ve ziyaretçiyi sitedeki ürün sayfasına götürür. Orada iPhone'da App Store, Android'de Google Play öne çıkar; masaüstünde iki mağaza ve QR kod görünür.
+
+Yeni uygulama eklendiğinde veya uygulama bilgisi değiştiğinde: `node tools/build-share-pages.js`
+(`<id>/index.html` ve `assets/og/<id>.jpg` dosyalarını yeniden üretir; önizleme görselleri için Playwright gerekir).
