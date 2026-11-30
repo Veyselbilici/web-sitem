@@ -66,8 +66,8 @@ p{color:#9EA3AB;margin:0 0 24px}
   <h1>${esc(a.n)}</h1>
   <p>${esc(a.tag.tr)}</p>
   <div class="s">
-    ${a.ios?`<a href="${a.ios}">${APPLE}App Store’dan indir</a>`:''}
-    ${a.play?`<a href="${a.play}">${PLAY}Google Play’den al</a>`:''}
+    ${a.ios?`<a href="${a.ios}">${APPLE}App Store’dan ücretsiz indir</a>`:''}
+    ${a.play?`<a href="${a.play}">${PLAY}Google Play’den ücretsiz indir</a>`:''}
     <a class="l" href="../#${a.id}">Ürün sayfası</a>
   </div>
 </main>
