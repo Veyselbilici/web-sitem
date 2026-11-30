@@ -31,7 +31,7 @@ const STORE_PROMO={
  zartzurt:'Arkadaşlarını trolle! En komik fenomen replikleri, zart zurt ve şaka sesleri.',
  falio:'Kahve falı, rüyaların gizemi ve burçların rehberliği. Hepsi Falio’da!'};
 
-const avail=a=>a.ios&&a.play?'iPhone ve Android için ücretsiz':a.ios?'iPhone için ücretsiz · Android yakında':'Android için ücretsiz · iPhone yakında';
+const avail=a=>a.ios&&a.play?'iPhone ve Android için ücretsiz':a.ios?'iPhone için ücretsiz · Android yakında':a.androidOnly?'Android için ücretsiz':'Android için ücretsiz · iPhone yakında';
 const availTag=a=>a.ios&&a.play?'Ücretsiz · iOS ve Android':a.ios?'Ücretsiz · iOS':'Ücretsiz · Android';
 
 function page(a){
@@ -171,7 +171,7 @@ p{margin:10px 0 0;color:var(--fg2);font-size:17px;letter-spacing:-.01em}
   <h1>${esc(a.n)}</h1>
   <p>${esc(a.tag.tr)}</p>
   <div class="st">
-    ${a.ios?`<a href="${a.ios}">${APPLE}App Store’dan ücretsiz indir</a>`:`<span>${APPLE}iPhone sürümü yakında</span>`}
+    ${a.ios?`<a href="${a.ios}">${APPLE}App Store’dan ücretsiz indir</a>`:a.androidOnly?'':`<span>${APPLE}iPhone sürümü yakında</span>`}
     ${a.play?`<a href="${a.play}">${PLAY}Google Play’den ücretsiz indir</a>`:`<span>${PLAY}Android sürümü yakında</span>`}
   </div>
   <div class="qr" id="qr" hidden><div class="box" id="qrBox"></div><div><b>Telefonunla okut</b><small>iPhone’da App Store, Android’de Google Play doğrudan açılır.</small></div></div>
