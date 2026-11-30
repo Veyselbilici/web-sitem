@@ -18,7 +18,7 @@ const APPLE='<svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.
 const PLAY='<svg viewBox="0 0 24 24"><path d="M4.2 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.2-9.4zm10.4 8.2 2.6-2.6-11-6.3c-.4-.2-.8-.3-1.1-.2zm0 2.4-9.5 9.1c.3.1.7 0 1.1-.2l11-6.3zm3.9-3.8-2.6 2.6 2.6 2.6 3-1.7c.9-.5.9-1.3 0-1.8z"/></svg>';
 
 /* Link-preview titles use the app's exact App Store name where one is given here. */
-const STORE_NAME={memurol:'MemurOl: KPSS İlan & Atama'};
+const STORE_NAME={memurol:'MemurOl: KPSS İlan & Atama',zinglo:'Zinglo Words: Kelime Oyunu',camella:'Camella: Retro AI Fotoğraf',tadfit:'TadFit: Kalori ve Diyet Planı',periyodoz:'PeriyoDoz: İlaç Sağlık Takibi',zartzurt:'Zart Zurt: Şaka, Troll Sesler',falio:'Falio: Astroloji, Rüya & Fal'};
 
 const avail=a=>a.ios&&a.play?'iPhone ve Android için ücretsiz':a.ios?'iPhone için ücretsiz · Android yakında':'Android için ücretsiz · iPhone yakında';
 const availTag=a=>a.ios&&a.play?'Ücretsiz · iOS ve Android':a.ios?'Ücretsiz · iOS':'Ücretsiz · Android';
