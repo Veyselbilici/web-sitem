@@ -17,19 +17,11 @@ const firstSentence=s=>(s.match(/^.*?[.!?](\s|$)/)||[s])[0].trim();
 const APPLE='<svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>';
 const PLAY='<svg viewBox="0 0 24 24"><path d="M4.2 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.2-9.4zm10.4 8.2 2.6-2.6-11-6.3c-.4-.2-.8-.3-1.1-.2zm0 2.4-9.5 9.1c.3.1.7 0 1.1-.2l11-6.3zm3.9-3.8-2.6 2.6 2.6 2.6 3-1.7c.9-.5.9-1.3 0-1.8z"/></svg>';
 
-/* Link-preview titles use the app's exact App Store name where one is given here. */
-const STORE_NAME={memurol:'MemurOl: KPSS İlan & Atama',zinglo:'Zinglo Words: Kelime Oyunu',camella:'Camella: Retro AI Fotoğraf',tadfit:'TadFit: Kalori ve Diyet Planı',periyodoz:'PeriyoDoz: İlaç Sağlık Takibi',zartzurt:'Zart Zurt: Şaka, Troll Sesler',falio:'Falio: Astroloji, Rüya & Fal'};
-
-/* Link-preview descriptions: the store's own promotional text (App Store TR; Google Play short
-   description for apps that are not on the App Store). Falls back to the first sentence of d.tr. */
-const STORE_PROMO={
- zinglo:'Her gün yeni bir bulmaca! Harfleri birleştir, kelimeleri bul, şehir şehir dünyayı gez ve pul albümünü doldur.',
- memurol:'Sana uyan kamu ilanlarını tek yerde gör. Her şartı ilandaki cümlesiyle kontrol et, son günü kaçırma, KPSS tercih listeni doğru kur.',
- camella:'Senin selfie’n, başka bir on yıl. Yeni stiller: 90’lar Yıllığı, Y2K Parıltı ve Yeşilçam Afişi. İlk baskı bizden.',
- tadfit:'Kişisel beslenme planın, kalori ve su takibin ve alerjine uygun tarifler tek uygulamada.',
- periyodoz:'İlaçlarınızı, su tüketiminizi ve günlük döngülerinizi tek bir uygulamadan kolayca takip edin.',
- zartzurt:'Arkadaşlarını trolle! En komik fenomen replikleri, zart zurt ve şaka sesleri.',
- falio:'Kahve falı, rüyaların gizemi ve burçların rehberliği. Hepsi Falio’da!'};
+/* Link-preview title = the app's exact store name, description = the store's promo text.
+   Both come from the SHARE map in index.html, which the site's share buttons use as well. */
+const SHARE=Function(`return ${html.match(/const SHARE=(\{[\s\S]*?\}\});/)[1]}`)();
+const STORE_NAME=Object.fromEntries(Object.entries(SHARE).map(([k,v])=>[k,v.n]));
+const STORE_PROMO=Object.fromEntries(Object.entries(SHARE).map(([k,v])=>[k,v.p]));
 
 const avail=a=>a.ios&&a.play?'iPhone ve Android için ücretsiz':a.ios?'iPhone için ücretsiz · Android yakında':a.androidOnly?'Android için ücretsiz':'Android için ücretsiz · iPhone yakında';
 const availTag=a=>a.ios&&a.play?'Ücretsiz · iOS ve Android':a.ios?'Ücretsiz · iOS':'Ücretsiz · Android';
@@ -95,7 +87,7 @@ p{color:#9EA3AB;margin:0 0 24px}
 function dlPage(a){
   const url=`${SITE}${a.id}/indir/`, img=`${SITE}assets/og/${a.id}-indir.jpg`;
   const title=`${STORE_NAME[a.id]||a.n} · Ücretsiz indir`;
-  const desc=`${a.tag.tr} ${avail(a)}; dokununca telefonuna uygun mağaza açılır.`;
+  const desc=`${avail(a)}. ${STORE_PROMO[a.id]||firstSentence(a.d.tr)} Dokununca telefonuna uygun mağaza açılır.`;
   const appId=a.ios?a.ios.match(/id(\d+)/)[1]:null;
   return `<!doctype html>
 <html lang="tr">
