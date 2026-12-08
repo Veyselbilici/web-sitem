@@ -1131,6 +1131,8 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .campx>div{flex:none;scroll-snap-align:start;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.6);transition:transform .6s var(--ease)}
 .campx>div:hover{transform:translateY(-8px)}
 .campx img{height:clamp(320px,34vw,460px);width:auto;max-width:none;user-select:none}
+.campx.wide{align-items:center}
+.campx.wide img{height:auto;width:min(86vw,820px)}
 .ftabs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);margin-top:clamp(48px,6vw,80px);align-items:center}
 .flist{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .fi{all:unset;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;padding:22px 4px 24px;border-bottom:1px solid var(--line);position:relative;transition:opacity .4s;opacity:.45}
@@ -1873,7 +1875,8 @@ const IMG={
  'falio_s1.webp':[619,1100],'falio_s2.webp':[619,1100],'falio_s3.webp':[493,1100],
  'camella_en-2.webp':[600,1304],'camella_en-3.webp':[600,1304],'periyodoz_en-2.webp':[508,1100],'periyodoz_en-3.webp':[508,1100],'periyodoz_en-4.webp':[508,1100],
  'zartzurt_en-1.webp':[619,1100],'zartzurt_en-2.webp':[619,1100],'zartzurt_en-3.webp':[619,1100],'tadfit_tr-4.webp':[600,1300],'tadfit_en-4.webp':[600,1300]};
-for(let i=1;i<=8;i++)IMG[`memurol_tr-${i}.webp`]=[508,1100];
+for(let i=1;i<=8;i++)IMG[`memurol_tr-${i}.webp`]=[600,1304];
+Object.assign(IMG,{'memurol-header-universal-5244x2950.webp':[1920,1080],'memurol-header-header-3840x1646.webp':[1920,823],'memurol-header-search-3840x2560.webp':[1920,1280],'memurol-header-01-split-landscape.webp':[1920,1080]});
 for(let i=1;i<=7;i++){IMG[`zinglo_tr-${i}.webp`]=[506,1100];IMG[`zinglo_en-${i}.webp`]=[506,1100]}
 for(let i=1;i<=7;i++){IMG[`tadfit_oz-tr-${i}.webp`]=[720,900];IMG[`tadfit_oz-en-${i}.webp`]=[720,900]}
 const img=(f,alt,extra='')=>`<img src="${A+f}" alt="${alt}" width="${IMG[f][0]}" height="${IMG[f][1]}" ${extra}>`;
@@ -1890,6 +1893,7 @@ const APPS=[
   f:{tr:[['15 şehir, 240 bölüm','Her dilde 120 bölüm; her bulmaca seni yeni bir şehre ve yeni bir pula götürür.'],['Her gün yeni bulmaca','Günlük bulmaca, seri ve 7 günlük giriş ödülleri; üstüne Pusula Çarkı ve Yıldız Sandığı.'],['Kelime defteri','Bulduğun kelimelerin anlamları ve İngilizce/Türkçe karşılıkları. Oynarken kelime öğren.'],['İnternetsiz oyna','Takılınca ipucu kullan; ilerlemen internete bağlandığında yedeklenir.']],
      en:[['15 cities, 240 levels','120 levels in each language; every puzzle takes you to a new city and a new stamp.'],['A new puzzle every day','Daily puzzle, streaks and 7-day login rewards, plus the Compass Wheel and Star Chest.'],['Word book','Meanings of the words you find and their English/Turkish translations. Learn words as you play.'],['Play offline','Use a hint when you are stuck; your progress is backed up when you are online.']]}},
  {id:'memurol',ac:'#5B8CFF',n:'MemurOl',bg:'#0B3A8F',fg:'#F3E3B5',icon:'icon-memurol.webp',isNew:true,
+  promo:['memurol-header-universal-5244x2950.webp','memurol-header-header-3840x1646.webp','memurol-header-search-3840x2560.webp','memurol-header-01-split-landscape.webp'],
   shots:['memurol_tr-1.webp','memurol_tr-2.webp','memurol_tr-3.webp'],more:['memurol_tr-4.webp','memurol_tr-5.webp','memurol_tr-6.webp','memurol_tr-7.webp','memurol_tr-8.webp'],
   ios:'https://apps.apple.com/tr/app/memurol-kpss-i-lan-atama/id6838327121?l=tr',play:'https://play.google.com/store/apps/details?id=com.memurol.app&hl=tr',site:'https://memurol.github.io/',pid:'com.memurol.app',
   links:[['privacy','https://memurol.github.io/gizlilik/'],['terms','https://memurol.github.io/kosullar/'],['support','https://memurol.github.io/destek/'],['delete','https://memurol.github.io/hesap-silme/']],
@@ -2368,8 +2372,8 @@ function renderDetail(id){
       <div class="fshot"><span class="fcount" id="fcount">01 / ${String(ftab(a).length).padStart(2,'0')}</span><div class="fnav"><button type="button" aria-label="‹">←</button><button type="button" aria-label="›">→</button></div>${ftab(a).map((x,i)=>`<div class="fs${i===0?' on':''}">${x[2]?`<video muted loop playsinline preload="none" data-src="${A+x[2]}"></video>`:img(shotsOf(a)[i%shotsOf(a).length],x[0],'draggable="false"')}</div>`).join('')}</div>
     </div>
     ${camella}
-    ${a.campaign?`<div class="camp"><div class="lead" style="margin-bottom:0"><span class="cap">${u.camp}</span><p class="d-lead">${u.campH}</p></div></div>`:''}
-  </div>${a.campaign?`<div class="campx" id="campx" data-lenis-prevent-horizontal>${Array.from({length:a.campaign},(_,i)=>`<div>${img(`${a.id}_oz-${lang==='en'?'en':'tr'}-${i+1}.webp`,a.n,'loading="lazy" draggable="false"')}</div>`).join('')}</div>`:''}<div class="wrap">
+    ${a.campaign||a.promo?`<div class="camp"><div class="lead" style="margin-bottom:0"><span class="cap">${u.camp}</span><p class="d-lead">${u.campH}</p></div></div>`:''}
+  </div>${a.campaign?`<div class="campx" id="campx" data-lenis-prevent-horizontal>${Array.from({length:a.campaign},(_,i)=>`<div>${img(`${a.id}_oz-${lang==='en'?'en':'tr'}-${i+1}.webp`,a.n,'loading="lazy" draggable="false"')}</div>`).join('')}</div>`:''}${a.promo?`<div class="campx wide" id="campx" data-lenis-prevent-horizontal>${a.promo.map(f=>`<div>${img(f,a.n,'loading="lazy" draggable="false"')}</div>`).join('')}</div>`:''}<div class="wrap">
     <div class="share" id="share">
       <div>
         <span class="cap">${u.shK}</span>
