@@ -81,7 +81,7 @@ p{color:#9EA3AB;margin:0 0 24px}
   <div class="s">
     ${a.ios?`<a href="${a.ios}">${APPLE}App Store’dan ücretsiz indir</a>`:''}
     ${a.play?`<a href="${a.play}">${PLAY}Google Play’den ücretsiz indir</a>`:''}
-    ${a.web&&!live(a)?`<a href="${a.web}?l=tr">${WEB}Tarayıcıda oyna</a>`:''}
+    ${a.web&&!(a.ios&&a.play)?`<a href="${a.web}?l=tr">${WEB}Tarayıcıda oyna</a>`:''}
     <a class="l" href="../#${a.id}">Ürün sayfası</a>
   </div>
 </main>
@@ -131,8 +131,8 @@ if(d){document.documentElement.className='go';location.replace(d)}})();
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..650&family=Geist+Mono:wght@500&display=swap">
 <style>
-:root{--bg:#08090B;--fg:#EDEEF0;--fg2:#9EA3AB;--fg3:#62666E;--line:rgba(237,238,240,.1);--line2:rgba(237,238,240,.16);--ac:${a.ac};color-scheme:dark}
-@media (prefers-color-scheme:light){:root{--bg:#F6F6F4;--fg:#0C0D10;--fg2:#5A5E66;--fg3:#8C9097;--line:rgba(12,13,16,.09);--line2:rgba(12,13,16,.16);color-scheme:light}}
+:root{--bg:#08090B;--fg:#EDEEF0;--fg2:#9EA3AB;--fg3:#7F848D;--line:rgba(237,238,240,.1);--line2:rgba(237,238,240,.16);--ac:${a.ac};color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#F6F6F4;--fg:#0C0D10;--fg2:#5A5E66;--fg3:#666A72;--line:rgba(12,13,16,.09);--line2:rgba(12,13,16,.16);color-scheme:light}}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(70% 60% at 50% 0%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 70%),var(--bg);color:var(--fg);font:400 16px/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -169,15 +169,15 @@ p{margin:10px 0 0;color:var(--fg2);font-size:17px;letter-spacing:-.01em}
   <h1>${esc(a.n)}</h1>
   <p>${esc(a.tag.tr)}</p>
   <div class="st">
-    ${a.web&&!live(a)?`<a href="${a.web}?l=tr">${WEB}Tarayıcıda oyna</a>`:''}
+    ${a.web&&!(a.ios&&a.play)?`<a href="${a.web}?l=tr">${WEB}Tarayıcıda oyna</a>`:''}
     ${a.ios?`<a href="${a.ios}">${APPLE}App Store’dan ücretsiz indir</a>`:a.androidOnly?'':`<span>${APPLE}iPhone sürümü yakında</span>`}
     ${a.play?`<a href="${a.play}">${PLAY}Google Play’den ücretsiz indir</a>`:`<span>${PLAY}Android sürümü yakında</span>`}
   </div>
-  <div class="qr" id="qr" hidden><div class="box" id="qrBox"></div><div><b>Telefonunla okut</b><small>${live(a)?'iPhone’da App Store, Android’de Google Play doğrudan açılır.':'Oyun, telefonunun tarayıcısında açılır.'}</small></div></div>
+  <div class="qr" id="qr" hidden><div class="box" id="qrBox"></div><div><b>Telefonunla okut</b><small>${a.ios&&a.play?'iPhone’da App Store, Android’de Google Play doğrudan açılır.':live(a)?'Android telefonda Google Play doğrudan açılır.':'Oyun, telefonunun tarayıcısında açılır.'}</small></div></div>
   <a class="more" href="../">Uygulama hakkında daha fazla →</a>
   <div class="by">Veysel Bilici</div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="../../assets/vendor/qrcode-1.4.4.js"></script>
 <script>
 (function(){if(typeof qrcode!=='function')return;var q=qrcode(0,'M');q.addData(${JSON.stringify(url)});q.make();var n=q.getModuleCount(),d='';
 for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))d+='M'+c+' '+r+'h1v1h-1z';
@@ -229,6 +229,36 @@ h1{position:absolute;left:72px;top:312px;font-size:${a.n.length>9?84:100}px;font
 </body></html>`;
 }
 
+/* The site's own link preview (assets/brand/og-image.jpg): headline + every app icon. */
+const ALL=Function(`return ${src}`)();
+function homeCard(){
+  const per=Math.ceil(ALL.length/2);
+  return `<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@500&family=Instrument+Serif:ital@1&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;overflow:hidden;background:#07080A;color:#EDEEF0;font-family:Geist,system-ui,sans-serif;position:relative}
+.bg{position:absolute;inset:0;background:radial-gradient(55% 80% at 88% 14%,rgba(120,124,210,.42),transparent 68%),radial-gradient(45% 50% at 72% 105%,rgba(60,140,150,.2),transparent 70%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(237,238,240,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(237,238,240,.035) 1px,transparent 1px);background-size:60px 60px;mask:radial-gradient(60% 90% at 80% 40%,#000,transparent)}
+.brand{position:absolute;left:72px;top:60px;display:flex;align-items:center;gap:16px;font-size:24px;font-weight:540;letter-spacing:-.02em}
+.brand img{width:52px;height:52px}
+.role{position:absolute;right:72px;top:75px;display:flex;align-items:center;gap:12px;font:500 17px/1.3 "Geist Mono",monospace;letter-spacing:.06em;color:#A3A8B0}
+.role i{width:10px;height:10px;border-radius:50%;background:#3DDC84;box-shadow:0 0 12px #3DDC84}
+h1{position:absolute;left:72px;top:164px;font-size:94px;font-weight:600;letter-spacing:-.055em;line-height:1}
+h1 em{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.03em;color:#868B95}
+p{position:absolute;left:74px;top:472px;font-size:23px;line-height:1.4;color:#B4B8C0;letter-spacing:-.01em}
+.foot{position:absolute;left:72px;right:72px;bottom:38px;padding-top:24px;border-top:1px solid rgba(154,168,255,.28);display:flex;justify-content:space-between;font:500 17px/1.3 "Geist Mono",monospace;letter-spacing:.03em;color:#868B95}
+.icons{position:absolute;right:66px;top:182px;width:${per*108}px;display:flex;flex-wrap:wrap;gap:22px 12px;justify-content:center}
+.icons img{width:96px;height:96px;border-radius:22px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 26px 50px -18px rgba(0,0,0,.9)}
+</style></head><body><div class="bg"></div><div class="grid"></div>
+<div class="brand"><img src="${fileUrl('brand/icon-192.png')}">Veysel Bilici</div><div class="role"><i></i>BİLGİSAYAR MÜHENDİSİ · İZMİR</div>
+<h1>Tasarımdan<br>sunucuya,<br><em>tek elden.</em></h1>
+<div class="icons">${ALL.map((a,i)=>`<img src="${fileUrl(a.icon)}" style="transform:rotate(${((i%per)-(per-1)/2)*3.4}deg) translateY(${Math.pow((i%per)-(per-1)/2,2)*5}px)">`).join('')}</div>
+<p>Kullanıcı deneyimini sağlam bir mimariyle buluşturan<br>mobil ve web ürünleri geliştiriyorum.</p>
+<div class="foot"><span>${ALL.filter(live).length} uygulama · App Store & Google Play</span><span>veyselbilici.github.io/web-sitem</span></div>
+</body></html>`;
+}
+
 (async()=>{
   for(const a of APPS){
     fs.mkdirSync(path.join(ROOT,a.id),{recursive:true});
@@ -248,5 +278,8 @@ h1{position:absolute;left:72px;top:312px;font-size:${a.n.length>9?84:100}px;font
     }
     console.log('built',a.id);
   }
+  fs.writeFileSync(tmp,homeCard());
+  await p.goto(require('url').pathToFileURL(tmp).href,{waitUntil:'networkidle'}); await p.evaluate(()=>document.fonts.ready);
+  await p.screenshot({path:path.join(ROOT,'assets','brand','og-image.jpg'),type:'jpeg',quality:88});
   await b.close();
 })();

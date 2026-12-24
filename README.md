@@ -24,9 +24,11 @@ python3 -m http.server 8080
 
 ## Notlar
 
-- Hakkımda sayfasındaki "Kod aktivitesi" ve "Teknoloji dağılımı" grafikleri örnek veriyle çalışıyor ("temsili" etiketli). Yayından önce gerçek verilerle değiştirilmeli. İlgili veriler `index.html` içinde `MIX` sabitinde ve `renderDash` fonksiyonunda.
+- Hakkımda sayfasındaki "Kod aktivitesi" ve "Teknoloji dağılımı" grafikleri örnek veriyle çalışıyor ("temsili" etiketli). Gerçek verilerle değiştirilmeli. İlgili veriler `index.html` içinde `MIX` sabitinde ve `renderDash` fonksiyonunda.
 - Ctrl+K / ⌘K hızlı menüyü açar.
-- Henüz yayında değil.
+- Yayında: https://veyselbilici.github.io/web-sitem/ (`main` dalına her gönderimde kendiliğinden güncellenir).
+- `assets/vendor/`: kaydırma (Lenis) ve QR kütüphaneleri; dış CDN kullanılmaz.
+- `404.html`: bulunamayan adresler için sayfa; yanlış yazılmış uygulama adlarını doğru sayfaya götürür.
 
 ## Uygulama paylaşım sayfaları
 
@@ -42,4 +44,4 @@ Yeni uygulama eklendiğinde veya uygulama bilgisi değiştiğinde: `node tools/b
 ## Tarayıcıda oynanan oyun
 
 `APPS` içinde `web` alanı olan uygulamada (Jelly Chop) "Tarayıcıda oyna" düğmesi çıkar; oyun sayfanın üstünde bir pencerede açılır. Oyunun kendisi bu depoda değil, `https://jelly-chop.web.app/play/` adresindedir, orası güncellenince burada da güncel olur.
-Oyun mağazada yayınlanınca `ios` ve `play` alanlarını doldurup `node tools/build-share-pages.js jellychop` çalıştırmak yeter: indirme düğmeleri, QR ve paylaşım metinleri kendiliğinden mağazaya döner.
+Oyun Google Play'de yayında. App Store'da da yayınlanınca `ios` alanını doldurup `node tools/build-share-pages.js jellychop` çalıştırmak yeter: indirme düğmeleri, QR ve paylaşım metinleri kendiliğinden mağazaya döner.
