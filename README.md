@@ -20,7 +20,7 @@ python3 -m http.server 8080
 
 - `/` ana sayfa: giriş, ürünler, mühendislik, süreç, ekranlar, iletişim
 - `#hakkimda`: hakkımda, deneyim, eğitim
-- `#camella`, `#tadfit`, `#periyodoz`, `#zartzurt`, `#falio`: uygulama detayları
+- `#jellychop`, `#zinglo`, `#memurol`, `#camella`, `#tadfit`, `#periyodoz`, `#zartzurt`, `#falio`: uygulama detayları
 
 ## Notlar
 
@@ -38,3 +38,8 @@ ve ziyaretçiyi sitedeki ürün sayfasına götürür. Orada iPhone'da App Store
 
 Yeni uygulama eklendiğinde veya uygulama bilgisi değiştiğinde: `node tools/build-share-pages.js`
 (`<id>/index.html`, `<id>/indir/index.html`, `assets/og/<id>.jpg` ve `assets/og/<id>-indir.jpg` dosyalarını yeniden üretir; önizleme görselleri için Playwright gerekir).
+
+## Tarayıcıda oynanan oyun
+
+`APPS` içinde `web` alanı olan uygulamada (Jelly Chop) "Tarayıcıda oyna" düğmesi çıkar; oyun sayfanın üstünde bir pencerede açılır. Oyunun kendisi bu depoda değil, `https://jelly-chop.web.app/play/` adresindedir, orası güncellenince burada da güncel olur.
+Oyun mağazada yayınlanınca `ios` ve `play` alanlarını doldurup `node tools/build-share-pages.js jellychop` çalıştırmak yeter: indirme düğmeleri, QR ve paylaşım metinleri kendiliğinden mağazaya döner.

@@ -1170,6 +1170,25 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .feat b{display:block;font-size:19px;font-weight:560;letter-spacing:-.025em;margin-bottom:6px}
 .feat span{color:var(--fg-2);font-size:15px}
 @media (max-width:760px){ .feat{grid-template-columns:1fr} .feat div:nth-child(2n){padding-left:0;border-left:0} .d-top{grid-template-columns:1fr} }
+.pgo svg,.store.pweb svg,.pcover .btn svg{width:15px;height:15px;fill:currentColor;flex:none}
+.store.pweb{border:0;font-family:inherit;cursor:pointer;background:var(--ac);color:#0B0B0C}
+@media (max-width:760px){.pgo{width:100%;min-height:52px;justify-content:center}}
+.playx{margin-top:0!important;margin-bottom:clamp(80px,10vw,128px)}
+.pcover{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;height:clamp(420px,48vw,600px);border-radius:28px;overflow:hidden;cursor:pointer;background:var(--bg-3);box-shadow:inset 0 0 0 1px var(--line)}
+.pcover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.pcover .btn{position:absolute;left:50%;bottom:28px;translate:-50% 0;background:var(--ac);border-color:var(--ac);color:#0B0B0C;font-size:17px;padding:18px 26px;white-space:nowrap;box-shadow:0 18px 40px -14px rgba(0,0,0,.7)}
+.pcover:hover .btn{opacity:1;transform:scale(1.03)}.pcover:active .btn{transform:scale(.97)}
+.pcover:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+.playdlg{border:0;padding:0;margin:auto;width:min(1180px,calc(100vw - 48px));height:min(860px,calc(100dvh - 48px));max-width:none;max-height:none;border-radius:28px;overflow:hidden;background:var(--bg-2);color:var(--fg);box-shadow:0 0 0 1px var(--line-2),0 60px 120px -40px rgba(0,0,0,.8)}
+.playdlg[open]{display:flex;flex-direction:column}
+.playdlg::backdrop{background:rgba(5,6,8,.78);backdrop-filter:blur(10px)}
+.pbar{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;flex:none}
+.pbar img{border-radius:22%}.pbar b{font-weight:560;letter-spacing:-.02em;margin-right:auto}.pbar .btn{padding:0 18px;min-height:44px}
+.pbox{position:relative;flex:1;min-height:0;background:#0d3b41}
+.pbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pbox i{position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:var(--ac);animation:pspin .8s linear infinite}
+@keyframes pspin{to{transform:rotate(360deg)}}
+@media (max-width:760px),(max-height:520px){.playdlg{width:100vw;height:100dvh;border-radius:0}.pbar{padding:calc(6px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left))}}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start;margin-top:clamp(80px,10vw,128px)}
 @media (max-width:900px){ .two{grid-template-columns:1fr} }
 .ba{position:relative;max-width:520px;aspect-ratio:640/794;border-radius:20px;overflow:hidden;user-select:none;touch-action:pan-y;background:var(--bg-3)}
@@ -1606,7 +1625,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   <div class="wrap">
     <div class="lead">
       <span class="cap" data-i18n="work.k">Seçili işler</span>
-      <h2 class="h2 sw"><span data-i18n="work.h1">Yedi ürün, yedi farklı problem.</span> <span class="dim" data-i18n="work.h2">Hepsi yayında, hepsi kullanılıyor.</span></h2>
+      <h2 class="h2 sw"><span data-i18n="work.h1">Sekiz ürün, sekiz farklı problem.</span> <span class="dim" data-i18n="work.h2">Yedisi yayında, sekizincisi tarayıcında oynanıyor.</span></h2>
     </div>
     <div class="stack" id="stack"></div>
   </div>
@@ -1855,6 +1874,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 <!-- ================= DETAIL ================= -->
 <main id="detail" hidden></main>
 
+<dialog class="playdlg" id="playdlg"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
@@ -1878,10 +1898,24 @@ const IMG={
 for(let i=1;i<=8;i++)IMG[`memurol_tr-${i}.webp`]=[600,1304];
 Object.assign(IMG,{'memurol-header-universal-5244x2950.webp':[1920,1080],'memurol-header-header-3840x1646.webp':[1920,823],'memurol-header-search-3840x2560.webp':[1920,1280],'memurol-header-01-split-landscape.webp':[1920,1080]});
 for(let i=1;i<=7;i++){IMG[`zinglo_tr-${i}.webp`]=[506,1100];IMG[`zinglo_en-${i}.webp`]=[506,1100]}
+for(let i=1;i<=6;i++){IMG[`jellychop_tr-${i}.webp`]=[508,1100];IMG[`jellychop_en-${i}.webp`]=[508,1100]}
 for(let i=1;i<=7;i++){IMG[`tadfit_oz-tr-${i}.webp`]=[720,900];IMG[`tadfit_oz-en-${i}.webp`]=[720,900]}
 const img=(f,alt,extra='')=>`<img src="${A+f}" alt="${alt}" width="${IMG[f][0]}" height="${IMG[f][1]}" ${extra}>`;
 
 const APPS=[
+ /* web = playable build, opened in the play dialog. When the stores approve, fill in ios / play:
+    ios:'https://apps.apple.com/tr/app/id6851689894?l=tr', play:'https://play.google.com/store/apps/details?id=com.jellychop.game&hl=tr' */
+ {id:'jellychop',ac:'#FF6B94',n:'Jelly Chop',bg:'#2B7472',fg:'#FFF6EA',icon:'icon-jellychop.webp',isNew:true,web:'https://jelly-chop.web.app/play/',
+  shots:['jellychop_tr-1.webp','jellychop_tr-2.webp','jellychop_tr-3.webp'],more:['jellychop_tr-4.webp','jellychop_tr-5.webp','jellychop_tr-6.webp'],
+  shotsEn:['jellychop_en-1.webp','jellychop_en-2.webp','jellychop_en-3.webp'],moreEn:['jellychop_en-4.webp','jellychop_en-5.webp','jellychop_en-6.webp'],
+  video:'jellychop.mp4',poster:'jellychop_poster.webp',
+  ios:null,play:null,site:'https://jelly-chop.web.app/tr/',pid:'com.jellychop.game',
+  links:[['privacy','https://jelly-chop.web.app/privacy.html']],
+  tag:{tr:'Kes, yerleştir, kutuyu doldur.',en:'Chop it, fit it, fill the box.'},
+  d:{tr:'Tatlılar, yumuşaklar ve kutuya girmek istemiyorlar. Jöleleri tepsiye yerleştir; büyük geleni testere, zırh, tel ya da kancayla kes. Az kesim, tam oturan kutu, üç yıldız. Beş şehirde 40 kutu var; on ikisini hemen burada, tarayıcında oynayabilirsin.',en:'They are sweet, they are soft and they do not want to go in the box. Fit the jellies into the tray and chop the ones that are too big with a saw, a zirh, a wire or a hook. Few cuts, a perfect fit, three stars. There are 40 boxes in five cities, and you can play twelve of them right here in your browser.'},
+  cat:{tr:'Oyun · Bulmaca',en:'Games · Puzzle'},plat:{tr:'Tarayıcı · iOS ve Android yakında',en:'Browser · iOS and Android soon'},langs:'TR · EN',tech:'Three.js · Blender · Capacitor · RevenueCat',
+  f:{tr:[['Gerçek 3D kesim','Testereyi ileri geri sür; jöle ikiye ayrılsın, reçel sıçrasın.'],['Beş şehir, 40 kutu','İstanbul, Kyoto, Oaxaca, Paris ve Reykjavik; her şehrin kendi masası ve tatlıları var.'],['Dört tuhaf alet','Testere, zırh, tel ve kanca. Her biri başka türlü keser.'],['İnternetsiz oyna','Telefonda bağlantı gerekmez. Üye olmadan, hemen başla.']],
+     en:[['Real 3D chopping','Drag the saw back and forth until the jelly splits and the jam flies.'],['Five cities, 40 boxes','Istanbul, Kyoto, Oaxaca, Paris and Reykjavik, each with its own table and sweets.'],['Four odd tools','Saw, zirh, wire and hook. Each one cuts differently.'],['Play offline','No connection needed on your phone. No sign-up, just start.']]}},
  {id:'zinglo',ac:'#3E8BF0',n:'Zinglo Words',bg:'#F4E9CC',fg:'#16264A',icon:'icon-zinglo.webp',isNew:true,
   shots:['zinglo_tr-1.webp','zinglo_tr-2.webp','zinglo_tr-3.webp'],more:['zinglo_tr-4.webp','zinglo_tr-5.webp','zinglo_tr-6.webp','zinglo_tr-7.webp'],
   shotsEn:['zinglo_en-1.webp','zinglo_en-2.webp','zinglo_en-3.webp'],moreEn:['zinglo_en-4.webp','zinglo_en-5.webp','zinglo_en-6.webp','zinglo_en-7.webp'],
@@ -1953,6 +1987,7 @@ const APPS=[
    link preview. n = the app's exact store name (App Store TR; Google Play for Android-only apps),
    p = the store's promotional text. tools/build-share-pages.js reads this same map. */
 const SHARE={
+ jellychop:{n:'Jelly Chop',p:'Tatlılar, yumuşaklar ve kutuya girmek istemiyorlar. Testereyi kap, jöleleri kes, kutuyu doldur!'},
  zinglo:{n:'Zinglo Words: Kelime Oyunu',p:'Her gün yeni bir bulmaca! Harfleri birleştir, kelimeleri bul, şehir şehir dünyayı gez ve pul albümünü doldur.'},
  memurol:{n:'MemurOl: KPSS İlan & Atama',p:'Sana uyan kamu ilanlarını tek yerde gör. Her şartı ilandaki cümlesiyle kontrol et, son günü kaçırma, KPSS tercih listeni doğru kur.'},
  camella:{n:'Camella: Retro AI Fotoğraf',p:'Senin selfie’n, başka bir on yıl. Yeni stiller: 90’lar Yıllığı, Y2K Parıltı ve Yeşilçam Afişi. İlk baskı bizden.'},
@@ -1983,7 +2018,7 @@ const T={tr:{},en:{
  'proc.h2':'Five steps, one flow.','ly.1':'Interface','ly.2':'Services','ly.3':'Data',
  'wall.k':'User experience','dh.k':'Product dashboard','dh.h1':'Shipping is not the end.','dh.h2':'Every release is watched, measured and improved.','wall.h1':'In their users’ words.','wall.h2':'From App Store and Google Play reviews.','wall.note':'Representative reviews and figures · replaced with store data at launch','lab.k':'Lab','lab.h1':'Experiments after hours.','lab.h2':'Not a product, a playground.','lab.tag':'Web game · Real-time','lab.p':'A multiplayer party-game platform you join with a link, no install. Rooms, invite links, bots that fill empty seats and live chat. Everyone plays at the same moment.','lab.m1':'Spy Among Us','lab.m1d':'Everyone knows the place but one.','lab.m2':'Quiz Clash','lab.m2d':'Speed bonus, combos and jokers.','lab.m3':'Code Breaker','lab.m3d':'Letters reveal, first to solve wins.','lab.m4':'Closest Guess','lab.m4d':'No exact answer, closest wins.','lab.cta':'Play','lab.note':'Runs on a free server, the first load can take a few seconds.','lab.on':'online','lab.qk':'Quiz Clash · 3/10','lab.q':'Which planet has the most known moons?','lab.o3':'Uranus','lab.o4':'Neptune','lab.combo':'Combo','lab.demo':'illustrative screen',
  'hero.cta1':'Explore the products','hero.cta2':'About me','d3.g':'Grid','d3.c':'Content','d3.k':'Components','d3.a':'Interaction','d3.l':'live','ar.req':'Request','ar.res':'Response','m.1s':'Free on the App Store and Google Play','wall.hint':'Drag, or tap a screen','hs.0':'01 · Design','hs.1':'02 · Product','hs.2':'03 · Engineering','hs.k':'Scroll',
- 'work.k':'Selected work','work.h1':'Seven products, seven different problems.','work.h2':'All live, all in use.',
+ 'work.k':'Selected work','work.h1':'Eight products, eight different problems.','work.h2':'Seven are live, the eighth plays in your browser.',
  'eng.k':'Engineering','eng.h1':'A beautiful screen is only as good as the system behind it.','eng.h2':'I build both together.',
  'ar.c1':'01 · Client','ar.c2':'02 · Edge and API','ar.c3':'03 · Business logic','ar.c4':'04 · Data and intelligence','ar.n3':'Layered services','ar.n4':'KVKK · GDPR compliant','ar.n5':'AI',
  'pr.1u':'platforms','pr.1':'One codebase and one design language for iOS and Android.','pr.2u':'excess data','pr.2':'I collect only what is needed. Account and data deletion ship with every product.','pr.3u':'languages','pr.3':'Localised product and store content in Turkish, English and German.','pr.4':'A testable, layered architecture that holds together as it grows.',
@@ -2000,15 +2035,17 @@ $$('[data-i18n]').forEach(el=>{T.tr[el.dataset.i18n]=T.tr[el.dataset.i18n]||el.t
 $$('[data-i18n-html]').forEach(el=>{T.tr[el.dataset.i18nHtml]=el.innerHTML.trim()});
 T.tr['ct.copied']='Kopyalandı';
 const UI={tr:{see:'İncele',back:'Tüm ürünler',cat:'Kategori',plat:'Platform',langs:'Diller',tech:'Teknoloji',pkg:'Paket',links:'Bağlantılar',next:'Sıradaki',site:'Tanıtım sayfası',soon:'App Store · yakında',app:'App Store’dan ücretsiz indir',gp:'Google Play’den ücretsiz indir',
-  privacy:'Gizlilik politikası',terms:'Kullanım koşulları',support:'Destek',delete:'Hesap ve veri silme',instagram:'Instagram',newb:'Yeni',try:'Dene',pet:'Evcil hayvan · Rönesans',camp:'Kampanya',campH:'Mağaza ve sosyal medya için hazırlanan tanıtım serisi.',before:'Önce',after:'Sonra',looksH:'Bir selfie, üç dönem.',looksP:'Kaydırıcıyı sürükleyerek orijinal fotoğrafı seçtiğiniz stille karşılaştırın.',ai:'Örnek görseller yapay zekâ ile üretilmiştir.',watch:'Tanıtım videosu',watchP:'Uygulamayı kısa bir videoda görün.',feat:'Öne çıkanlar',shK:'İndir ve paylaş',shH:'Telefonla okut, doğrudan mağazaya git.',shP:'Kamerayı QR koda tutun ya da bağlantıyı bir arkadaşınıza gönderin. Telefonunuzdan açtıysanız buton sizi doğru mağazaya götürür.',dl:'Ücretsiz indir',shBtn:'Paylaş',smart:'Akıllı',smartS:'iPhone ve Android',smartN:'Tek QR: iPhone App Store’a, Android Google Play’e gider.',smartPending:'Alan adı bağlanınca bu QR akıllı yönlendirme bağlantısını kullanacak. Şimdilik ürün sayfasını açıyor.',iosSoon:'iOS sürümü yakında',andSoon:'Android sürümü yakında',gpSoon:'Google Play · yakında',mail:'E-posta',copyL:'Bağlantıyı kopyala',copied:'Kopyalandı',scan:'Telefon kamerasıyla okutun.',scanH:'Telefonunla okut',scanP:'iPhone’da App Store, Android’de Google Play açılır.',shareApp:'Uygulamayı paylaş',sharePage:'Sayfayı paylaş',shareDl:'İndirme linkini paylaş',copyPage:'Sayfa linkini kopyala',copyDl:'İndirme linkini kopyala',dlLink:'İndirme linki',linkCopied:'Bağlantı kopyalandı',msgCopied:'Paylaşım metni kopyalandı',shareText:'Ücretsiz indir',andOnly:'Yalnızca Android’de'},
+  privacy:'Gizlilik politikası',terms:'Kullanım koşulları',support:'Destek',delete:'Hesap ve veri silme',instagram:'Instagram',newb:'Yeni',try:'Dene',pet:'Evcil hayvan · Rönesans',camp:'Kampanya',campH:'Mağaza ve sosyal medya için hazırlanan tanıtım serisi.',before:'Önce',after:'Sonra',looksH:'Bir selfie, üç dönem.',looksP:'Kaydırıcıyı sürükleyerek orijinal fotoğrafı seçtiğiniz stille karşılaştırın.',ai:'Örnek görseller yapay zekâ ile üretilmiştir.',watch:'Tanıtım videosu',watchP:'Uygulamayı kısa bir videoda görün.',feat:'Öne çıkanlar',shK:'İndir ve paylaş',shH:'Telefonla okut, doğrudan mağazaya git.',shP:'Kamerayı QR koda tutun ya da bağlantıyı bir arkadaşınıza gönderin. Telefonunuzdan açtıysanız buton sizi doğru mağazaya götürür.',dl:'Ücretsiz indir',shBtn:'Paylaş',smart:'Akıllı',smartS:'iPhone ve Android',smartN:'Tek QR: iPhone App Store’a, Android Google Play’e gider.',smartPending:'Alan adı bağlanınca bu QR akıllı yönlendirme bağlantısını kullanacak. Şimdilik ürün sayfasını açıyor.',iosSoon:'iOS sürümü yakında',andSoon:'Android sürümü yakında',gpSoon:'Google Play · yakında',mail:'E-posta',copyL:'Bağlantıyı kopyala',copied:'Kopyalandı',scan:'Telefon kamerasıyla okutun.',scanH:'Telefonunla okut',scanP:'iPhone’da App Store, Android’de Google Play açılır.',shareApp:'Uygulamayı paylaş',sharePage:'Sayfayı paylaş',shareDl:'İndirme linkini paylaş',copyPage:'Sayfa linkini kopyala',copyDl:'İndirme linkini kopyala',dlLink:'İndirme linki',linkCopied:'Bağlantı kopyalandı',msgCopied:'Paylaşım metni kopyalandı',shareText:'Ücretsiz indir',andOnly:'Yalnızca Android’de',playWeb:'Tarayıcıda oyna',playH:'Önce bir jöle kes.',playP:'Testereyi al, jölenin üstünde ileri geri sür. On iki kutu burada, kurulum yok.',close:'Kapat',scanPlay:'Oyun, telefonunun tarayıcısında açılır.',soonH:'Telefonla okut, hemen oyna.',soonP:'Mağaza sürümü yolda. O zamana kadar QR kodu okut ya da bağlantıyı bir arkadaşına gönder; oyun tarayıcıda açılır.',soonN:'Mağazalara çıkınca bu sayfada indirme düğmeleri açılacak.',webS:'Tarayıcıda oyna'},
  en:{see:'Explore',back:'All products',cat:'Category',plat:'Platform',langs:'Languages',tech:'Technology',pkg:'Package',links:'Links',next:'Next',site:'Product page',soon:'App Store · soon',app:'Download free on the App Store',gp:'Get it free on Google Play',
-  privacy:'Privacy policy',terms:'Terms of use',support:'Support',delete:'Account and data deletion',instagram:'Instagram',newb:'New',try:'Try it',pet:'Pet · Renaissance',camp:'Campaign',campH:'A promo series made for the stores and social media.',before:'Before',after:'After',looksH:'One selfie, three eras.',looksP:'Drag the slider to compare the original photo with the look you pick.',ai:'Sample images are AI-generated.',watch:'Promo video',watchP:'See the app in a short video.',feat:'Highlights',shK:'Download and share',shH:'Scan with your phone, land in the store.',shP:'Point your camera at the QR code or send the link to a friend. On a phone, the button takes you to the right store.',dl:'Download free',shBtn:'Share',smart:'Smart',smartS:'iPhone and Android',smartN:'One QR: iPhone goes to the App Store, Android to Google Play.',smartPending:'Once the domain is connected this QR will use the smart redirect link. For now it opens the product page.',iosSoon:'iOS version coming soon',andSoon:'Android version coming soon',gpSoon:'Google Play · soon',mail:'Email',copyL:'Copy link',copied:'Copied',scan:'Scan with your phone camera.',scanH:'Scan with your phone',scanP:'Opens the App Store on iPhone, Google Play on Android.',shareApp:'Share the app',sharePage:'Share the page',shareDl:'Share download link',copyPage:'Copy page link',copyDl:'Copy download link',dlLink:'Download link',linkCopied:'Link copied',msgCopied:'Share message copied',shareText:'Free to download',andOnly:'Android only'}};
+  privacy:'Privacy policy',terms:'Terms of use',support:'Support',delete:'Account and data deletion',instagram:'Instagram',newb:'New',try:'Try it',pet:'Pet · Renaissance',camp:'Campaign',campH:'A promo series made for the stores and social media.',before:'Before',after:'After',looksH:'One selfie, three eras.',looksP:'Drag the slider to compare the original photo with the look you pick.',ai:'Sample images are AI-generated.',watch:'Promo video',watchP:'See the app in a short video.',feat:'Highlights',shK:'Download and share',shH:'Scan with your phone, land in the store.',shP:'Point your camera at the QR code or send the link to a friend. On a phone, the button takes you to the right store.',dl:'Download free',shBtn:'Share',smart:'Smart',smartS:'iPhone and Android',smartN:'One QR: iPhone goes to the App Store, Android to Google Play.',smartPending:'Once the domain is connected this QR will use the smart redirect link. For now it opens the product page.',iosSoon:'iOS version coming soon',andSoon:'Android version coming soon',gpSoon:'Google Play · soon',mail:'Email',copyL:'Copy link',copied:'Copied',scan:'Scan with your phone camera.',scanH:'Scan with your phone',scanP:'Opens the App Store on iPhone, Google Play on Android.',shareApp:'Share the app',sharePage:'Share the page',shareDl:'Share download link',copyPage:'Copy page link',copyDl:'Copy download link',dlLink:'Download link',linkCopied:'Link copied',msgCopied:'Share message copied',shareText:'Free to download',andOnly:'Android only',playWeb:'Play in browser',playH:'Chop a jelly first.',playP:'Grab the saw and drag it back and forth over the jelly. Twelve boxes right here, nothing to install.',close:'Close',scanPlay:'The game opens in your phone’s browser.',soonH:'Scan with your phone and play.',soonP:'The store version is on its way. Until then, scan the QR code or send the link to a friend; the game opens in the browser.',soonN:'Download buttons will appear on this page once the game is in the stores.',webS:'Play in browser'}};
 /* Smart download link. Set SITE_URL to the final domain (e.g. https://example.com/) once it exists.
    Until then the page's own address is used when it is publicly reachable. */
 const SITE_URL='https://veyselbilici.github.io/web-sitem/';
 const ENV_UA=navigator.userAgent, IS_IOS=/iPhone|iPad|iPod/.test(ENV_UA)||(/Macintosh/.test(ENV_UA)&&navigator.maxTouchPoints>1), IS_AND=/Android/.test(ENV_UA);
 function siteBase(){ if(SITE_URL) return SITE_URL.replace(/\/?$/,'/'); const h=location.hostname;
   if(/^https?:$/.test(location.protocol)&&h&&!/claude|anthropic|usercontent|localhost|127\.0\.0\.1/.test(h)) return location.origin+location.pathname.replace(/index\.html$/,''); return '' }
+/* An app counts as live once it is in at least one store. Before that its links lead to its page, where it can be played. */
+const isLive=a=>!!(a.ios||a.play), LIVE=APPS.filter(isLive);
 const smartUrl=a=>{const b=siteBase();return b?`${b}?indir=${a.id}`:''};
 const storeFor=a=>IS_IOS?(a.ios||null):IS_AND?a.play:null;
 const IS_TOUCH=IS_IOS||IS_AND; if(IS_TOUCH) document.documentElement.classList.add('touch');
@@ -2018,6 +2055,7 @@ const pageUrl=a=>{const b=siteBase();return b?`${b}${a.id}/`:a.site};
 /* The direct link (/<id>/indir/): never shows the site on a phone, it goes straight to the right store.
    On desktop it shows a small download card with both stores and a QR. */
 const dlUrl=a=>{const b=siteBase();return b?`${b}${a.id}/indir/`:(a.play||a.ios)};
+const PLAY_ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.2-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6z"/></svg>';
 const DL_ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>';
 const SHARE_ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5"/><path d="M8 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-2"/></svg>';
 /* The message that travels with a shared link: store name as the subject, the store's promo line,
@@ -2025,7 +2063,7 @@ const SHARE_ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0
 function shareMsg(a,kind,bold){
   const tr=lang==='tr', sh=SHARE[a.id]||{}, name=tr&&sh.n?sh.n:`${a.n}: ${a.tag[lang].replace(/\.$/,'')}`;
   const promo=tr&&sh.p?sh.p:(a.d[lang].match(/^.*?[.!?](\s|$)/)||[a.d[lang]])[0].trim();
-  const plat=a.ios&&a.play?(tr?'iPhone ve Android için ücretsiz':'Free on iPhone and Android'):a.ios?(tr?'iPhone için ücretsiz':'Free on iPhone'):(tr?'Android için ücretsiz':'Free on Android');
+  const plat=!isLive(a)?(tr?'Tarayıcıda ücretsiz oyna, mağazalarda yakında':'Play free in your browser, coming soon to the stores'):a.ios&&a.play?(tr?'iPhone ve Android için ücretsiz':'Free on iPhone and Android'):a.ios?(tr?'iPhone için ücretsiz':'Free on iPhone'):(tr?'Android için ücretsiz':'Free on Android');
   const cta=kind==='dl'?(tr?`${plat}. Dokununca telefonuna uygun mağaza açılır:`:`${plat}. Tap to open the right store for your phone:`):`${plat}:`;
   const url=kind==='dl'?dlUrl(a):pageUrl(a);
   return {title:name,promo,cta,url,body:`${promo}\n\n${cta}`,text:`${bold?`*${name}*`:name}\n${promo}\n\n${cta}\n${url}`};
@@ -2262,7 +2300,7 @@ function renderStack(){
         <div>
           <div class="row"><img class="ic" src="${A+a.icon}" alt="" width="56" height="56" data-icon="${a.id}"><span class="k">${L(a.cat)}</span>${a.isNew?`<span class="nw">${u.newb}</span>`:''}</div>
           <h3>${a.n}</h3><p class="tg">${a.tag[lang]}</p>
-          <div class="cta"><span class="go">${u.see} ${a.n} <span aria-hidden="true">→</span></span><span class="badges">${a.ios?APPLE:''}${a.play?PLAY:''}</span></div>
+          <div class="cta"><span class="go">${u.see} ${a.n} <span aria-hidden="true">→</span></span>${a.web?`<span class="btn pgo" data-play="${a.id}">${PLAY_ICO}${u.playWeb}</span>`:''}<span class="badges">${a.ios?APPLE:''}${a.play?PLAY:''}</span></div>
         </div>
         <ul class="fl">${a.f[lang].slice(0,3).map((x,k)=>`<li style="--k:${k}"><span>0${k+1}</span><b>${x[0]}</b><em>${x[1]}</em></li>`).join('')}</ul>
         <div class="ft"><span class="pl">${L(a.plat)} · ${a.langs}</span></div>
@@ -2325,7 +2363,8 @@ function storeBtns(a){
   const u=UI[lang];
   const ios=a.androidOnly?'':a.ios?`<a class="store${IS_AND?' alt':''}" href="${a.ios}" target="_blank" rel="noopener">${APPLE}${u.app}</a>`:`<span class="store off">${APPLE}${IS_IOS?u.iosSoon:u.soon}</span>`;
   const gp=a.play?`<a class="store${IS_IOS?' alt':''}" href="${a.play}" target="_blank" rel="noopener">${PLAY}${u.gp}</a>`:`<span class="store off">${PLAY}${IS_AND?u.andSoon:u.gpSoon}</span>`;
-  return IS_AND?gp+ios:ios+gp;
+  const web=a.web?`<button type="button" class="store pweb" data-play="${a.id}">${PLAY_ICO}${u.playWeb}</button>`:'';
+  return web+(IS_AND?gp+ios:ios+gp);
 }
 function renderDetail(id){
   const a=APPS.find(x=>x.id===id), u=UI[lang], i=APPS.indexOf(a), nx=APPS[(i+1)%APPS.length];
@@ -2358,7 +2397,7 @@ function renderDetail(id){
         <div class="d-id"><div class="d-iconw"><img class="d-glow" src="${A+a.icon}" alt="" aria-hidden="true"><img class="d-icon" src="${A+a.icon}" alt="" width="160" height="160"></div><div><h1 style="view-transition-name:app-title">${a.n}</h1><p class="tag">${a.tag[lang]}</p></div></div>
         <div class="d-side">
           <div class="stores">${storeBtns(a)}</div>
-          <div class="d-get">${IS_TOUCH||typeof qrcode!=='function'?'':`<div class="d-qr" aria-hidden="true">${qrSvg(dlUrl(a))}</div>`}<div class="d-gt">${IS_TOUCH?'':`<b>${u.scanH}</b><small>${u.scanP}</small>`}<div class="d-shares"><button class="d-share" type="button" data-share="page">${SHARE_ICO}<span>${IS_TOUCH?u.sharePage:u.copyPage}</span></button><button class="d-share" type="button" data-share="dl">${DL_ICO}<span>${IS_TOUCH?u.shareDl:u.copyDl}</span></button></div></div></div>
+          <div class="d-get">${IS_TOUCH||typeof qrcode!=='function'?'':`<div class="d-qr" aria-hidden="true">${qrSvg(isLive(a)?dlUrl(a):pageUrl(a))}</div>`}<div class="d-gt">${IS_TOUCH?'':`<b>${u.scanH}</b><small>${isLive(a)?u.scanP:u.scanPlay}</small>`}<div class="d-shares"><button class="d-share" type="button" data-share="page">${SHARE_ICO}<span>${IS_TOUCH?u.sharePage:u.copyPage}</span></button>${isLive(a)?`<button class="d-share" type="button" data-share="dl">${DL_ICO}<span>${IS_TOUCH?u.shareDl:u.copyDl}</span></button>`:''}</div></div></div>
           <dl class="d-spec"><div><dt>${u.cat}</dt><dd>${L(a.cat)}</dd></div><div><dt>${u.plat}</dt><dd>${L(a.plat)}</dd></div><div><dt>${u.langs}</dt><dd>${a.langs}</dd></div><div class="pk"><dt>${u.pkg}</dt><dd translate="no">${a.pid}</dd></div></dl>
         </div>
       </div>
@@ -2366,6 +2405,8 @@ function renderDetail(id){
     <div class="gallery" id="gallery" data-lenis-prevent-horizontal>${media.join('')}</div>
   </section>
   <section class="d-body"><div class="wrap">
+    ${a.web?`<div class="two playx"><div><span class="cap">${u.try}</span><h2 class="h2" style="margin-top:16px">${u.playH}</h2><p style="color:var(--fg-2);margin-top:16px;max-width:40ch">${u.playP}</p></div>
+      <button type="button" class="pcover" data-play="${a.id}"><video src="${A+a.video}" poster="${A+a.poster}" width="640" height="760" muted loop playsinline ${reduce?'':'autoplay'} preload="metadata" aria-hidden="true" tabindex="-1"></video><span class="btn solid">${PLAY_ICO}${u.playWeb}</span></button></div>`:''}
     <div class="lead"><span class="cap">${u.feat}</span><p class="d-lead">${a.d[lang]}</p></div>
     <div class="ftabs" id="ftabs">
       <div class="flist">${ftab(a).map((x,i,arr)=>`<button type="button" class="fi" data-i="${i}" aria-selected="${i===0}"><span class="n">${String(i+1).padStart(2,'0')}</span><b>${x[0]}</b><span class="d"><span style="min-height:0">${x[1]}</span></span><i class="pb"></i></button>`).join('')}</div>
@@ -2376,13 +2417,13 @@ function renderDetail(id){
   </div>${a.campaign?`<div class="campx" id="campx" data-lenis-prevent-horizontal>${Array.from({length:a.campaign},(_,i)=>`<div>${img(`${a.id}_oz-${lang==='en'?'en':'tr'}-${i+1}.webp`,a.n,'loading="lazy" draggable="false"')}</div>`).join('')}</div>`:''}${a.promo?`<div class="campx wide" id="campx" data-lenis-prevent-horizontal>${a.promo.map(f=>`<div>${img(f,a.n,'loading="lazy" draggable="false"')}</div>`).join('')}</div>`:''}<div class="wrap">
     <div class="share" id="share">
       <div>
-        <span class="cap">${u.shK}</span>
-        <h2 class="h2" style="margin-top:16px">${u.shH}</h2>
-        <p style="color:var(--fg-2);margin-top:16px;max-width:38ch">${u.shP}</p>
+        <span class="cap">${isLive(a)?u.shK:u.shBtn}</span>
+        <h2 class="h2" style="margin-top:16px">${isLive(a)?u.shH:u.soonH}</h2>
+        <p style="color:var(--fg-2);margin-top:16px;max-width:38ch">${isLive(a)?u.shP:u.soonP}</p>
         <div class="sh-ctas">
-          <a class="btn solid" id="smartDl" href="${a.play||a.ios}" target="_blank" rel="noopener">${u.dl} <span class="arr" aria-hidden="true">→</span></a>
+          ${isLive(a)?`<a class="btn solid" id="smartDl" href="${a.play||a.ios}" target="_blank" rel="noopener">${u.dl} <span class="arr" aria-hidden="true">→</span></a>`:`<button class="btn solid" type="button" data-play="${a.id}">${u.playWeb}</button>`}
           <button class="btn" type="button" id="nativeShare">${u.shBtn}</button>
-          <button class="btn" type="button" id="dlShare">${DL_ICO.replace('<svg','<svg class="dlico"')}<span>${u.dlLink}</span></button>
+          ${isLive(a)?`<button class="btn" type="button" id="dlShare">${DL_ICO.replace('<svg','<svg class="dlico"')}<span>${u.dlLink}</span></button>`:''}
         </div>
         <div class="sh-links">
           <a target="_blank" rel="noopener" data-net="wa">WhatsApp</a>
@@ -2394,7 +2435,7 @@ function renderDetail(id){
         </div>
       </div>
       <div class="qrcard">
-        <div class="qseg" role="group"><button type="button" data-q="smart" aria-pressed="true">${u.smart}</button>${a.ios?`<button type="button" data-q="ios" aria-pressed="false">App Store</button>`:''}${a.play?`<button type="button" data-q="play" aria-pressed="false">Google Play</button>`:''}</div>
+        <div class="qseg" role="group"${isLive(a)?'':' style="display:none"'}><button type="button" data-q="smart" aria-pressed="true">${u.smart}</button>${a.ios?`<button type="button" data-q="ios" aria-pressed="false">App Store</button>`:''}${a.play?`<button type="button" data-q="play" aria-pressed="false">Google Play</button>`:''}</div>
         <div class="qr" id="qrBox"></div>
         <div class="qmeta"><img src="${A+a.icon}" alt="" width="28" height="28"><span><b>${a.n}</b><small id="qUrl"></small></span></div>
         <p class="qnote" id="qNote">${u.scan}</p>
@@ -2423,20 +2464,20 @@ function bindShare(a){
   const box=$('#share'); if(!box) return; const u=UI[lang];
   const isIOS=IS_IOS;
   const dl=$('#smartDl'), dest=storeFor(a);
-  if(dest) dl.href=dest; else { dl.href='#'; dl.removeAttribute('target'); dl.addEventListener('click',e=>{e.preventDefault();box.querySelector('.qrcard').animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:500,easing:'cubic-bezier(.22,1,.36,1)'})}) }
-  if(isIOS&&!a.ios) dl.innerHTML=a.androidOnly?`${u.andOnly}`:`${u.iosSoon}`;
-  if(IS_AND&&!a.play) dl.innerHTML=`${u.andSoon}`;
+  if(!dl){} else if(dest) dl.href=dest; else { dl.href='#'; dl.removeAttribute('target'); dl.addEventListener('click',e=>{e.preventDefault();box.querySelector('.qrcard').animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:500,easing:'cubic-bezier(.22,1,.36,1)'})}) }
+  if(dl&&isIOS&&!a.ios) dl.innerHTML=a.androidOnly?`${u.andOnly}`:`${u.iosSoon}`;
+  if(dl&&IS_AND&&!a.play) dl.innerHTML=`${u.andSoon}`;
   const smart=smartUrl(a), link=pageUrl(a), m=shareMsg(a), wa=shareMsg(a,null,true);
   const enc=encodeURIComponent, short=`${m.title}: ${m.promo}`;
   const nets={wa:`https://wa.me/?text=${enc(wa.text)}`,x:`https://twitter.com/intent/tweet?text=${enc(short)}&url=${enc(link)}`,tg:`https://t.me/share/url?url=${enc(link)}&text=${enc(`${m.title}\n${m.body}`)}`,li:`https://www.linkedin.com/sharing/share-offsite/?url=${enc(link)}`,mail:`mailto:?subject=${enc(m.title)}&body=${enc(m.text)}`};
   box.querySelectorAll('[data-net]').forEach(x=>x.href=nets[x.dataset.net]);
   const ns=$('#nativeShare');
   ns.addEventListener('click',()=>shareApp(a,ns));
-  const dsb=$('#dlShare'); dsb.addEventListener('click',()=>shareApp(a,dsb,'dl'));
+  const dsb=$('#dlShare'); if(dsb) dsb.addEventListener('click',()=>shareApp(a,dsb,'dl'));
   const cl=$('#copyLink'); cl.addEventListener('click',()=>{const done=()=>{cl.textContent=u.copied;setTimeout(()=>cl.textContent=u.copyL,1800)}; try{navigator.clipboard.writeText(link).then(done,done)}catch(e){done()}});
-  const setQ=k=>{const url=k==='ios'?a.ios:k==='play'?a.play:dlUrl(a); $('#qrBox').innerHTML=qrSvg(url)+`<img class="qlogo" src="${A+a.icon}" alt="">`;
-    $('#qUrl').textContent=k==='ios'?'App Store':k==='play'?'Google Play':u.smartS;
-    $('#qNote').textContent=k==='smart'?(smart?u.smartN:u.smartPending):u.scan;
+  const setQ=k=>{const url=k==='ios'?a.ios:k==='play'?a.play:isLive(a)?dlUrl(a):pageUrl(a); $('#qrBox').innerHTML=qrSvg(url)+`<img class="qlogo" src="${A+a.icon}" alt="">`;
+    $('#qUrl').textContent=k==='ios'?'App Store':k==='play'?'Google Play':isLive(a)?u.smartS:u.webS;
+    $('#qNote').textContent=!isLive(a)?u.soonN:k==='smart'?(smart?u.smartN:u.smartPending):u.scan;
     box.querySelectorAll('.qseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.q===k)))};
   box.querySelectorAll('.qseg button').forEach(b=>b.addEventListener('click',()=>setQ(b.dataset.q)));
   setQ('smart');
@@ -2515,7 +2556,7 @@ function renderHomeDash(){
      <div class="dside2">
        <div class="dcard"><div class="t">${d.plat}</div><div class="donut"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--line-2)" stroke-width="5"/><circle id="dnA" cx="21" cy="21" r="15.9" fill="none" stroke="var(--accent)" stroke-width="5" pathLength="100" stroke-dasharray="0 100"/></svg>
          <ul><li><i style="background:var(--accent)"></i>Android <b data-pct="54" style="margin-left:6px">0%</b></li><li><i style="background:var(--line-2)"></i>iOS <b data-pct="46" style="margin-left:6px">0%</b></li></ul></div></div>
-       <div class="dcard"><div class="t">${d.apps}</div><ul class="alist">${APPS.map((a,i)=>`<li><img src="${A+a.icon}" alt=""><span>${a.n}</span><b>${DHA[i]}%</b><div class="tr"><i style="background:${a.ac}" data-w="${DHA[i]/Math.max(...DHA)}"></i></div></li>`).join('')}</ul></div>
+       <div class="dcard"><div class="t">${d.apps}</div><ul class="alist">${LIVE.map((a,i)=>`<li><img src="${A+a.icon}" alt=""><span>${a.n}</span><b>${DHA[i]}%</b><div class="tr"><i style="background:${a.ac}" data-w="${DHA[i]/Math.max(...DHA)}"></i></div></li>`).join('')}</ul></div>
      </div>
      <div class="dcard dbars"><div class="t">${d.rel}</div><svg viewBox="0 0 320 96" preserveAspectRatio="none">${bars.map((v,i)=>{const h=v/bmax*84;return `<rect class="dbar" x="${i*20+3}" y="${92-h}" width="13" height="${h}" rx="3" fill="${i===bars.length-1?'var(--accent)':'var(--line-2)'}" style="transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)"/>`}).join('')}</svg></div>
      <div class="dcard dfeed"><div class="t">${d.feed}<span style="color:#3DD68C">● live</span></div><ul>${d.ev.map(e=>`<li><i></i>${e[0]}<small>${e[1]}</small></li>`).join('')}</ul></div>
@@ -2603,7 +2644,7 @@ function renderDash(){
   let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   let heat='';for(let k=0;k<53*7;k++){const w=Math.floor(k/7),r=rnd(),bias=w/53;const l=r<.28?0:r<.5+bias*.1?1:r<.72?2:r<.9?3:4;heat+=`<i data-l="${l}" style="--k:${k}"></i>`}
   $('#dash').innerHTML=`
-   <div><div class="k">${d.apps}</div><div class="v" data-count="${APPS.length}">0</div><div class="s">${d.appsS}</div><div class="icons">${APPS.map((a,k)=>`<img src="${A+a.icon}" alt="" width="26" height="26" style="--k:${k}">`).join('')}</div></div>
+   <div><div class="k">${d.apps}</div><div class="v" data-count="${LIVE.length}">0</div><div class="s">${d.appsS}</div><div class="icons">${LIVE.map((a,k)=>`<img src="${A+a.icon}" alt="" width="26" height="26" style="--k:${k}">`).join('')}</div></div>
    <div><div class="k">${d.yrs}</div><div class="v"><span data-count="6">0</span><small>${d.yrsU}</small></div><div class="s">${d.yrsS}</div><div class="segs">${[0,1,2,3,4,5].map(k=>`<i class="on" style="--k:${k}"></i>`).join('')}<i></i></div></div>
    <div><div class="k">${d.plat}</div><div class="v" data-count="2">0</div><div class="s">iOS · Android · ${d.platS}</div><div class="segs"><i class="on" style="--k:0"></i><i class="on" style="--k:1"></i></div></div>
    <div><div class="k">${d.lng}</div><div class="v" data-count="3">0</div><div class="s">${d.lngS}</div><div class="segs"><i class="on" style="--k:0"></i><i class="on" style="--k:1"></i><i class="on" style="--k:2"></i></div></div>
@@ -2643,7 +2684,7 @@ const TERM=()=>[
   `  <span class="k">"studio"</span>: <span class="s">"VB Tech Labs"</span>,`,
   `  <span class="k">"location"</span>: <span class="s">"İzmir, TR"</span>,`,
   `  <span class="k">"shipped"</span>: [<span class="s">"Falio"</span>, <span class="s">"Zart Zurt"</span>, <span class="s">"PeriyoDoz"</span>, <span class="s">"TadFit"</span>, <span class="s">"Camella"</span>, <span class="s">"MemurOl"</span>, <span class="s">"Zinglo Words"</span>]`,
-  '}','<span class="p">~</span> <span class="k">ls</span> apps/','falio/  zart-zurt/  periyodoz/  tadfit/  camella/  memurol/  zinglo-words/'];
+  '}','<span class="p">~</span> <span class="k">ls</span> apps/','falio/  zart-zurt/  periyodoz/  tadfit/  camella/  memurol/  zinglo-words/  jelly-chop/'];
 let termTimer=null;
 function renderTerm(anim){
   const lines=TERM(),pre=$('#termPre'); clearInterval(termTimer);
@@ -2827,6 +2868,21 @@ function nav(fn,iconId){
       c.animate([{transform:'translateY(0)'},{transform:'translateY(-100%)'}],{duration:600,easing:'cubic-bezier(.76,0,.24,1)',fill:'forwards'})});
   }
 }
+/* ---------- play dialog: a playable build (APPS[].web) over the page; back, Esc and the button close it ---------- */
+let playing=false;
+function openPlay(id){
+  const a=APPS.find(x=>x.id===id), d=$('#playdlg'); if(!a||!a.web||playing) return; const u=UI[lang]; playing=true;
+  d.style.setProperty('--ac',a.ac); d.setAttribute('aria-label',a.n);
+  d.innerHTML=`<div class="pbar"><img src="${A+a.icon}" alt="" width="32" height="32"><b>${a.n}</b><button type="button" class="btn">${u.close}</button></div><div class="pbox"><i aria-hidden="true"></i><iframe src="${a.web}?l=${lang}" title="${a.n}" allow="autoplay; fullscreen"></iframe></div>`;
+  d.querySelector('button').onclick=()=>history.back();
+  history.pushState({play:id},''); d.showModal(); lenis&&lenis.stop(); document.documentElement.style.overflow='hidden';
+  $$('.pcover video').forEach(v=>v.pause());
+}
+function closePlay(){ const d=$('#playdlg'); playing=false; d.close(); d.innerHTML=''; lenis&&lenis.start(); document.documentElement.style.overflow=''; if(!reduce) $$('.pcover video').forEach(v=>v.play().catch(()=>{})) }
+$('#playdlg').addEventListener('cancel',e=>{e.preventDefault();if(playing)history.back()});
+$('#playdlg').addEventListener('click',e=>{if(e.target===e.currentTarget&&playing)history.back()});
+addEventListener('popstate',e=>{if(playing){e.stopImmediatePropagation();closePlay()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b){e.preventDefault();e.stopPropagation();openPlay(b.dataset.play)}},true);
 const goHome=()=>history.pushState(null,'',location.pathname+location.search);
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"],button[data-home],[data-go]'); if(!a) return;

@@ -4,17 +4,22 @@
                           to Google Play, without showing the site. Desktop and other devices get a small
                           download card (both stores + QR).
    Preview images: assets/og/<id>.jpg and assets/og/<id>-indir.jpg
-   Run after adding or changing an app in index.html:  node tools/build-share-pages.js
+   Run after adding or changing an app in index.html:  node tools/build-share-pages.js [id …]
+   (with ids only those apps are rebuilt; CHROME=<path> uses an installed Chrome for the images)
+   An app that is in no store yet but has a playable build (web) gets "play in browser" links instead.
    Needs Playwright (Chromium) for the preview images. */
 const fs=require('fs'), path=require('path');
 const ROOT=path.join(__dirname,'..');
 const SITE='https://veyselbilici.github.io/web-sitem/';
 const html=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
 const src=html.match(/const APPS=(\[[\s\S]*?\n\]);/)[1];
-const APPS=Function(`return ${src}`)();
+const ONLY=process.argv.slice(2);
+const APPS=Function(`return ${src}`)().filter(a=>!ONLY.length||ONLY.includes(a.id));
+const live=a=>!!(a.ios||a.play);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const firstSentence=s=>(s.match(/^.*?[.!?](\s|$)/)||[s])[0].trim();
 const APPLE='<svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>';
+const WEB='<svg viewBox="0 0 24 24"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.2-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6z"/></svg>';
 const PLAY='<svg viewBox="0 0 24 24"><path d="M4.2 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.2-9.4zm10.4 8.2 2.6-2.6-11-6.3c-.4-.2-.8-.3-1.1-.2zm0 2.4-9.5 9.1c.3.1.7 0 1.1-.2l11-6.3zm3.9-3.8-2.6 2.6 2.6 2.6 3-1.7c.9-.5.9-1.3 0-1.8z"/></svg>';
 
 /* Link-preview title = the app's exact store name, description = the store's promo text.
@@ -23,8 +28,8 @@ const SHARE=Function(`return ${html.match(/const SHARE=(\{[\s\S]*?\}\});/)[1]}`)
 const STORE_NAME=Object.fromEntries(Object.entries(SHARE).map(([k,v])=>[k,v.n]));
 const STORE_PROMO=Object.fromEntries(Object.entries(SHARE).map(([k,v])=>[k,v.p]));
 
-const avail=a=>a.ios&&a.play?'iPhone ve Android için ücretsiz':a.ios?'iPhone için ücretsiz · Android yakında':a.androidOnly?'Android için ücretsiz':'Android için ücretsiz · iPhone yakında';
-const availTag=a=>a.ios&&a.play?'Ücretsiz · iOS ve Android':a.ios?'Ücretsiz · iOS':'Ücretsiz · Android';
+const avail=a=>!live(a)?'Tarayıcıda ücretsiz oyna · iPhone ve Android yakında':a.ios&&a.play?'iPhone ve Android için ücretsiz':a.ios?'iPhone için ücretsiz · Android yakında':a.androidOnly?'Android için ücretsiz':'Android için ücretsiz · iPhone yakında';
+const availTag=a=>!live(a)?'Tarayıcıda oyna · Mağazalarda yakında':a.ios&&a.play?'Ücretsiz · iOS ve Android':a.ios?'Ücretsiz · iOS':'Ücretsiz · Android';
 
 function page(a){
   const url=`${SITE}${a.id}/`, img=`${SITE}assets/og/${a.id}.jpg`;
@@ -76,6 +81,7 @@ p{color:#9EA3AB;margin:0 0 24px}
   <div class="s">
     ${a.ios?`<a href="${a.ios}">${APPLE}App Store’dan ücretsiz indir</a>`:''}
     ${a.play?`<a href="${a.play}">${PLAY}Google Play’den ücretsiz indir</a>`:''}
+    ${a.web&&!live(a)?`<a href="${a.web}?l=tr">${WEB}Tarayıcıda oyna</a>`:''}
     <a class="l" href="../#${a.id}">Ürün sayfası</a>
   </div>
 </main>
@@ -86,8 +92,8 @@ p{color:#9EA3AB;margin:0 0 24px}
 
 function dlPage(a){
   const url=`${SITE}${a.id}/indir/`, img=`${SITE}assets/og/${a.id}-indir.jpg`;
-  const title=`${STORE_NAME[a.id]||a.n} · Ücretsiz indir`;
-  const desc=`${avail(a)}. ${STORE_PROMO[a.id]||firstSentence(a.d.tr)} Dokununca telefonuna uygun mağaza açılır.`;
+  const title=`${STORE_NAME[a.id]||a.n} · ${live(a)?'Ücretsiz indir':'Tarayıcıda oyna'}`;
+  const desc=`${avail(a)}. ${STORE_PROMO[a.id]||firstSentence(a.d.tr)}${live(a)?' Dokununca telefonuna uygun mağaza açılır.':''}`;
   const appId=a.ios?a.ios.match(/id(\d+)/)[1]:null;
   return `<!doctype html>
 <html lang="tr">
@@ -95,7 +101,7 @@ function dlPage(a){
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08090B">
 <meta name="robots" content="noindex">
-<title>${esc(a.n)} · Ücretsiz indir</title>
+<title>${esc(a.n)} · ${live(a)?'Ücretsiz indir':'Tarayıcıda oyna'}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${SITE}${a.id}/">
 <link rel="icon" href="../../assets/brand/favicon.ico" sizes="48x48">
@@ -111,7 +117,7 @@ function dlPage(a){
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(a.n)}: ücretsiz indir">
+<meta property="og:image:alt" content="${esc(a.n)}: ${live(a)?'ücretsiz indir':'tarayıcıda oyna'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
@@ -163,10 +169,11 @@ p{margin:10px 0 0;color:var(--fg2);font-size:17px;letter-spacing:-.01em}
   <h1>${esc(a.n)}</h1>
   <p>${esc(a.tag.tr)}</p>
   <div class="st">
+    ${a.web&&!live(a)?`<a href="${a.web}?l=tr">${WEB}Tarayıcıda oyna</a>`:''}
     ${a.ios?`<a href="${a.ios}">${APPLE}App Store’dan ücretsiz indir</a>`:a.androidOnly?'':`<span>${APPLE}iPhone sürümü yakında</span>`}
     ${a.play?`<a href="${a.play}">${PLAY}Google Play’den ücretsiz indir</a>`:`<span>${PLAY}Android sürümü yakında</span>`}
   </div>
-  <div class="qr" id="qr" hidden><div class="box" id="qrBox"></div><div><b>Telefonunla okut</b><small>iPhone’da App Store, Android’de Google Play doğrudan açılır.</small></div></div>
+  <div class="qr" id="qr" hidden><div class="box" id="qrBox"></div><div><b>Telefonunla okut</b><small>${live(a)?'iPhone’da App Store, Android’de Google Play doğrudan açılır.':'Oyun, telefonunun tarayıcısında açılır.'}</small></div></div>
   <a class="more" href="../">Uygulama hakkında daha fazla →</a>
   <div class="by">Veysel Bilici</div>
 </main>
@@ -182,8 +189,9 @@ document.getElementById('qr').hidden=false})();
 `;
 }
 
+const fileUrl=f=>require('url').pathToFileURL(path.join(ROOT,'assets',f)).href;
 function card(a,dl){
-  const shots=a.shots.slice(0,2).map(f=>`file://${path.join(ROOT,'assets',f)}`);
+  const shots=a.shots.slice(0,2).map(f=>fileUrl(f));
   return `<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@500&display=swap">
 <style>
@@ -213,11 +221,11 @@ h1{position:absolute;left:72px;top:312px;font-size:${a.n.length>9?84:100}px;font
 </style></head><body>
 <div class="bg"></div><div class="grid"></div>
 <div class="brand"><div class="vb"><span>VB</span></div>Veysel Bilici</div>
-<img class="ic" src="file://${path.join(ROOT,'assets',a.icon)}">
+<img class="ic" src="${fileUrl(a.icon)}">
 <h1>${esc(a.n)}</h1>
 <p class="tag">${esc(a.tag.tr)}</p>
 <div class="shots">${shots.map(s=>`<img src="${s}">`).join('')}</div>
-<div class="foot">${dl?`<span class="pill"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Ücretsiz indir</span><span class="chips">${a.ios?`<span>${APPLE}App Store</span>`:''}${a.play?`<span>${PLAY}Google Play</span>`:''}</span>`:`<span class="pill"><i></i>${availTag(a)}</span><span>veyselbilici.github.io/web-sitem/${a.id}</span>`}</div>
+<div class="foot">${dl?`<span class="pill"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>${live(a)?'Ücretsiz indir':'Tarayıcıda oyna'}</span><span class="chips">${a.ios?`<span>${APPLE}App Store</span>`:''}${a.play?`<span>${PLAY}Google Play</span>`:''}</span>`:`<span class="pill"><i></i>${availTag(a)}</span><span>veyselbilici.github.io/web-sitem/${a.id}</span>`}</div>
 </body></html>`;
 }
 
@@ -230,12 +238,12 @@ h1{position:absolute;left:72px;top:312px;font-size:${a.n.length>9?84:100}px;font
   }
   let chromium; try{({chromium}=require('playwright'))}catch(e){console.log('Playwright not found: pages written, preview images skipped.');return}
   fs.mkdirSync(path.join(ROOT,'assets','og'),{recursive:true});
-  const b=await chromium.launch(), p=await b.newPage({viewport:{width:1200,height:630}});
+  const b=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{}), p=await b.newPage({viewport:{width:1200,height:630}});
   const tmp=path.join(require('os').tmpdir(),'og-card.html');
   for(const a of APPS){
     for(const dl of [false,true]){
       fs.writeFileSync(tmp,card(a,dl));
-      await p.goto('file://'+tmp,{waitUntil:'networkidle'}); await p.evaluate(()=>document.fonts.ready);
+      await p.goto(require('url').pathToFileURL(tmp).href,{waitUntil:'networkidle'}); await p.evaluate(()=>document.fonts.ready);
       await p.screenshot({path:path.join(ROOT,'assets','og',`${a.id}${dl?'-indir':''}.jpg`),type:'jpeg',quality:86});
     }
     console.log('built',a.id);
