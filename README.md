@@ -43,5 +43,5 @@ Yeni uygulama eklendiğinde veya uygulama bilgisi değiştiğinde: `node tools/b
 
 ## Tarayıcıda oynanan oyun
 
-`APPS` içinde `web` alanı olan uygulamada (Jelly Chop) "Tarayıcıda oyna" düğmesi çıkar; oyun sayfanın üstünde bir pencerede açılır. Oyunun kendisi bu depoda değil, `https://jelly-chop.web.app/play/` adresindedir, orası güncellenince burada da güncel olur.
+`APPS` içinde `web` alanı olan uygulamada (Jelly Chop) "Tarayıcıda oyna" düğmesi çıkar; oyun sayfanın üstünde bir pencerede açılır. Oyunun kendisi bu depoda değil, `https://jellychop.web.app/play/` adresindedir, orası güncellenince burada da güncel olur.
 Oyun Google Play'de yayında. App Store'da da yayınlanınca `ios` alanını doldurup `node tools/build-share-pages.js jellychop` çalıştırmak yeter: indirme düğmeleri, QR ve paylaşım metinleri kendiliğinden mağazaya döner.
