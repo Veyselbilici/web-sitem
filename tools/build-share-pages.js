@@ -81,7 +81,7 @@ p{color:#9EA3AB;margin:0 0 24px}
   <div class="s">
     ${a.ios?`<a href="${a.ios}">${APPLE}App Store’dan ücretsiz indir</a>`:''}
     ${a.play?`<a href="${a.play}">${PLAY}Google Play’den ücretsiz indir</a>`:''}
-    ${a.web&&!(a.ios&&a.play)?`<a href="${a.web}?l=tr">${WEB}Tarayıcıda oyna</a>`:''}
+    ${a.web?`<a href="${a.web}?l=tr">${WEB}Tarayıcıda oyna</a>`:''}
     <a class="l" href="../#${a.id}">Ürün sayfası</a>
   </div>
 </main>
@@ -169,7 +169,7 @@ p{margin:10px 0 0;color:var(--fg2);font-size:17px;letter-spacing:-.01em}
   <h1>${esc(a.n)}</h1>
   <p>${esc(a.tag.tr)}</p>
   <div class="st">
-    ${a.web&&!(a.ios&&a.play)?`<a href="${a.web}?l=tr">${WEB}Tarayıcıda oyna</a>`:''}
+    ${a.web?`<a href="${a.web}?l=tr">${WEB}Tarayıcıda oyna</a>`:''}
     ${a.ios?`<a href="${a.ios}">${APPLE}App Store’dan ücretsiz indir</a>`:a.androidOnly?'':`<span>${APPLE}iPhone sürümü yakında</span>`}
     ${a.play?`<a href="${a.play}">${PLAY}Google Play’den ücretsiz indir</a>`:`<span>${PLAY}Android sürümü yakında</span>`}
   </div>
